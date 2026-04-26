@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/sidebar-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'profile')}">
+<head>
+    <title>个人中心</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <h2 class="mb-4">个人中心</h2>
+        <form id="profileForm" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label d-block">头像（支持文件上传预览）</label>
+                <div class="d-flex align-items-center gap-3">
+                    <div id="avatarPreviewWrapper"
+                         style="width: 96px; height: 96px; border: 1px dashed #d9d9d9; border-radius: 8px; overflow: hidden; position: relative; cursor: pointer;">
+                        <img id="avatarPreview"
+                             th:src="${user.avatar != null ? user.avatar : 'https://via.placeholder.com/96x96?text=Avatar'}"
+                             alt="avatar"
+                             style="width: 100%; height: 100%; object-fit: cover;">
+                        <span id="avatarRemove" title="移除"
+                              style="display: none; position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: #fff; border-radius: 50%; width: 20px; height: 20px; text-align: center; line-height: 20px; font-size: 12px; cursor: pointer;">×</span>
+                    </div>
+                    <div class="flex-grow-1">
+                        <input type="file" id="avatarFileInput" name="avatarFile" class="form-control" accept="image/*">
+                        <small class="text-muted">建议正方形，单张 &lt; 2MB。点击预览可重新选择，点 × 可清空。</small>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">手机号</label>
+                <input type="text" class="form-control" th:value="${user.phone}" disabled>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">昵称</label>
+                <input type="text" name="nickname" class="form-control" th:value="${user.nickname}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">旧密码（修改密码时必填）</label>
+                <input type="password" name="oldPassword" class="form-control" placeholder="仅在修改密码时填写">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">新密码（留空不修改）</label>
+                <input type="password" name="password" class="form-control" placeholder="输入新密码则需要填写旧密码">
+            </div>
+            <button type="submit" class="btn btn-primary">保存</button>
+        </form>
+    </th:block>
+    
+    <th:block th:fragment="scripts">
+        <script>
+            $('#profileForm').submit(function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                $.ajax({
+                    url: '/user/update',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(data) {
+                        if(data.startsWith('success')) {
+                            alert('修改成功');
+                            location.reload();
+                        } else {
+                            alert(data);
+                        }
+                    }
+                })
+            });
+
+            // 头像选择/预览/清除
+            const fileInput = document.getElementById('avatarFileInput');
+            const preview = document.getElementById('avatarPreview');
+            const wrapper = document.getElementById('avatarPreviewWrapper');
+            const removeBtn = document.getElementById('avatarRemove');
+
+            wrapper.addEventListener('click', () => fileInput.click());
+            removeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                fileInput.value = '';
+                preview.src = 'https://via.placeholder.com/96x96?text=Avatar';
+                removeBtn.style.display = 'none';
+            });
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    preview.src = evt.target.result;
+                    removeBtn.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            });
+        </script>
+    </th:block>
+</body>
+</html>
+

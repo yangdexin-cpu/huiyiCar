@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/sidebar-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'about')}">
+<head>
+    <title>关于我们</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <h2 class="mb-4">关于我们</h2>
+        <div class="card">
+            <div class="card-body">
+                <p class="lead">慧易车是一个专业的二手车交易平台，致力于为用户提供优质的二手车交易服务。</p>
+                
+                <h4 class="mt-4 mb-3">我们的服务</h4>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>丰富的车辆资源</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>专业的车辆信息</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>便捷的搜索功能</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>安全的交易保障</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>车辆对比功能</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>浏览历史记录</li>
+                </ul>
+                
+                <h4 class="mt-4 mb-3">联系我们</h4>
+                <p>如有任何问题或建议，欢迎与我们联系。</p>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="bi bi-envelope-fill me-2"></i>邮箱：<a href="mailto:support@example.com">support@example.com</a></li>
+                    <li class="mb-2"><i class="bi bi-phone-fill me-2"></i>电话：13845697980</li>
+                    <li class="mb-2"><i class="bi bi-map-fill me-2"></i>地址：贵州省贵阳市-花溪区梦关汽车城-慧易车-专业二手车交易中心</li>
+                    <li class="mb-2"><i class="bi bi-clock-fill me-2"></i>营业时间：9:00-21:00</li>
+                </ul>
+            </div>
+        </div>
+    </th:block>
+    
+    <th:block th:fragment="scripts"></th:block>
+</body>
+</html>

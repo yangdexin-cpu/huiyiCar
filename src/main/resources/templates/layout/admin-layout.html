@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN" th:fragment="layout (title, content, scripts, activeMenu)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <th:block th:replace="${title}"></th:block>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .admin-header {
+            background-color: #343a40;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 1001;
+        }
+        
+        .admin-header .navbar-brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            margin: 0;
+        }
+        
+        .admin-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .admin-sidebar {
+            width: 250px;
+            background-color: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            min-height: calc(100vh - 60px);
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .admin-sidebar .nav-menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .admin-sidebar .nav-item {
+            margin: 0;
+        }
+        
+        .admin-sidebar .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: #495057;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .admin-sidebar .nav-link:hover {
+            background-color: #e9ecef;
+            border-left-color: #007bff;
+            color: #007bff;
+        }
+        
+        .admin-sidebar .nav-link.active {
+            background-color: #e7f3ff;
+            border-left-color: #007bff;
+            color: #007bff;
+            font-weight: 500;
+        }
+        
+        .admin-sidebar .nav-link i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .admin-content {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .content-wrapper {
+            max-width: 1400px;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                position: fixed;
+                left: -250px;
+                transition: left 0.3s;
+                z-index: 1000;
+                height: calc(100vh - 60px);
+            }
+            
+            .admin-sidebar.show {
+                left: 0;
+            }
+            
+            .admin-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="admin-header">
+        <span class="navbar-brand">管理后台</span>
+    </header>
+    
+    <!-- 主体容器 -->
+    <div class="admin-container">
+        <!-- 左侧边栏 -->
+        <aside class="admin-sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/admin/index" class="nav-link" th:classappend="${activeMenu == 'index' ? 'active' : ''}">
+                        <i class="bi bi-house-door"></i>
+                        <span>首页</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/brand/list" class="nav-link" th:classappend="${activeMenu == 'brand' ? 'active' : ''}">
+                        <i class="bi bi-flag"></i>
+                        <span>品牌管理</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/series/list" class="nav-link" th:classappend="${activeMenu == 'series' ? 'active' : ''}">
+                        <i class="bi bi-list-ul"></i>
+                        <span>系列管理</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/car/list" class="nav-link" th:classappend="${activeMenu == 'car' ? 'active' : ''}">
+                        <i class="bi bi-car-front"></i>
+                        <span>车辆管理</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/user/list" class="nav-link" th:classappend="${activeMenu == 'user' ? 'active' : ''}">
+                        <i class="bi bi-people"></i>
+                        <span>用户管理</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/admin/list" class="nav-link" th:classappend="${activeMenu == 'admin' ? 'active' : ''}">
+                        <i class="bi bi-person-gear"></i>
+                        <span>管理员管理</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/dictionary/list" class="nav-link" th:classappend="${activeMenu == 'dictionary' ? 'active' : ''}">
+                        <i class="bi bi-book"></i>
+                        <span>数据字典</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/favorite/list" class="nav-link" th:classappend="${activeMenu == 'favorite' ? 'active' : ''}">
+                        <i class="bi bi-heart"></i>
+                        <span>收藏管理</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a href="/admin/logout" class="nav-link" th:classappend="${activeMenu == 'logout' ? 'active' : ''}">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>退出登录</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="admin-content">
+            <div class="content-wrapper">
+                <th:block th:replace="${content}"></th:block>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <th:block th:replace="${scripts} ?: ~{::scripts}"></th:block>
+    <th:block th:fragment="scripts"></th:block>
+</body>
+</html>
+

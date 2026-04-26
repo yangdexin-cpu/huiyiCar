@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/sidebar-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'history')}">
+<head>
+    <title>浏览历史</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">浏览历史</h2>
+            <button class="btn btn-outline-danger btn-sm" th:if="${!histories.isEmpty()}" onclick="clearHistory()">
+                <i class="bi bi-trash"></i> 清空全部
+            </button>
+        </div>
+        <div class="row" th:if="${!histories.isEmpty()}">
+            <div class="col-md-4 col-sm-6 mb-4" th:each="history : ${histories}">
+                <div class="card car-card h-100">
+                    <img th:if="${history.carInfo.imageList != null && !history.carInfo.imageList.isEmpty()}" 
+                         th:src="${history.carInfo.imageList[0]}" 
+                         class="card-img-top"
+                         style="height: 200px; object-fit: cover;"
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2RkZCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+6L+e5Yqg5Zu+54mH5omL5py6PC90ZXh0Pjwvc3ZnPg==';">
+                    <div th:if="${history.carInfo.imageList == null || history.carInfo.imageList.isEmpty()}" 
+                         class="card-img-top bg-light d-flex align-items-center justify-content-center" 
+                         style="height: 200px;">
+                        <i class="bi bi-image text-muted" style="font-size: 48px;"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${history.carInfo.series.brand.brandName + ' ' + history.carInfo.series.seriesName}"></h5>
+                        <p class="text-muted small" th:text="${history.carInfo.carYear + '年 | ' + history.carInfo.carMileage + '万公里'}"></p>
+                        <p class="text-danger fw-bold" th:text="'¥' + ${history.carInfo.carPrice} + '万'"></p>
+                        <p class="text-muted small" th:text="'浏览时间: ' + ${#temporals.format(history.createdAt, 'yyyy-MM-dd HH:mm')}"></p>
+                        <div class="d-grid gap-2">
+                            <a th:href="@{/car/{id}(id=${history.carInfo.carId})}" class="btn btn-primary btn-sm">查看详情</a>
+                            <button class="btn btn-danger btn-sm" th:onclick="'removeHistory(' + ${history.carInfo.carId} + ')'">
+                                <i class="bi bi-trash"></i> 删除
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="alert alert-info" th:if="${histories.isEmpty()}">
+            <i class="bi bi-info-circle"></i> 暂无浏览历史
+        </div>
+    </th:block>
+    
+    <th:block th:fragment="scripts">
+        <script>
+            function removeHistory(carId) {
+                if(confirm('确定要删除这条浏览历史吗？')) {
+                    $.post('/user/history/remove', {carId: carId}, function(data) {
+                        if(data.startsWith('success')) {
+                            location.reload();
+                        } else {
+                            alert(data);
+                        }
+                    });
+                }
+            }
+            
+            function clearHistory() {
+                if(confirm('确定要清空所有浏览历史吗？此操作不可恢复！')) {
+                    $.post('/user/history/clear', {}, function(data) {
+                        if(data.startsWith('success')) {
+                            location.reload();
+                        } else {
+                            alert(data);
+                        }
+                    });
+                }
+            }
+        </script>
+    </th:block>
+</body>
+</html>

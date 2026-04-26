@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'car')}">
+<head>
+    <title>添加车辆</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <h2 class="mb-4">添加车辆</h2>
+        <form id="addForm" enctype="multipart/form-data" class="content-wrapper">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">系列</label>
+                    <select name="seriesId" class="form-select" required>
+                        <option value="">请选择系列</option>
+                        <option th:each="s : ${series}" th:value="${s.seriesId}" 
+                                th:text="${s.brand.brandName + ' ' + s.seriesName}"></option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">出厂年份</label>
+                    <input type="number" name="carYear" class="form-control" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">行驶里程（万公里）</label>
+                    <input type="number" step="0.01" name="carMileage" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">车况</label>
+                    <select name="conditionDictId" class="form-select" required>
+                        <option th:each="c : ${conditions}" th:value="${c.id}" th:text="${c.label}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">变速箱</label>
+                    <select name="gearboxDictId" class="form-select" required>
+                        <option th:each="g : ${gearboxes}" th:value="${g.id}" th:text="${g.label}"></option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">驱动方式</label>
+                    <select name="driveDictId" class="form-select" required>
+                        <option th:each="d : ${drives}" th:value="${d.id}" th:text="${d.label}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">售价（万元）</label>
+                    <input type="number" step="0.01" name="carPrice" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">新车指导价（万元）</label>
+                    <input type="number" step="0.01" name="originalPrice" class="form-control">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">车身颜色</label>
+                    <input type="text" name="carColor" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">车牌号</label>
+                    <input type="text" name="carLicense" class="form-control">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">车辆描述</label>
+                <textarea name="carDesc" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">车辆图片</label>
+                <input type="file" id="carImages" name="images" class="form-control" accept="image/*" multiple>
+                <div class="mt-2" id="carImagesPreview"
+                     style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px;"></div>
+                <small class="text-muted">支持多图上传，单张 &lt; 2MB，选择后可预览</small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">是否在售</label>
+                <select name="isOnSale" class="form-select">
+                    <option value="1">在售</option>
+                    <option value="0">下架</option>
+                </select>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">提交</button>
+                <a href="/admin/car/list" class="btn btn-secondary">返回</a>
+            </div>
+        </form>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script>
+            $('#addForm').submit(function(e) {
+                e.preventDefault();
+                var formData = new FormData(this);
+                $.ajax({
+                    url: '/admin/car/add',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(data) {
+                        if(data.startsWith('success')) {
+                            window.location.href = '/admin/car/list';
+                        } else {
+                            alert(data);
+                        }
+                    }
+                });
+            });
+
+        // 多图预览 + 删除新选文件
+        const imagesInput = document.getElementById('carImages');
+        const previewContainer = document.getElementById('carImagesPreview');
+        let selectedFiles = [];
+
+        const renderPreviews = () => {
+            previewContainer.innerHTML = '';
+            if (!selectedFiles.length) return;
+            selectedFiles.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    const card = document.createElement('div');
+                    card.style.position = 'relative';
+                    card.style.border = '1px solid #eee';
+                    card.style.borderRadius = '6px';
+                    card.style.overflow = 'hidden';
+                    card.style.height = '120px';
+                    card.innerHTML = `
+                        <img src="${evt.target.result}" style="width:100%;height:100%;object-fit:cover;">
+                        <span data-idx="${idx}" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,0.6);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;">×</span>
+                    `;
+                    previewContainer.appendChild(card);
+                    card.querySelector('span').addEventListener('click', (e) => {
+                        const removeIdx = Number(e.currentTarget.getAttribute('data-idx'));
+                        selectedFiles.splice(removeIdx, 1);
+                        const dt = new DataTransfer();
+                        selectedFiles.forEach(f => dt.items.add(f));
+                        imagesInput.files = dt.files;
+                        renderPreviews();
+                    });
+                };
+                reader.readAsDataURL(file);
+            });
+        };
+
+        imagesInput.addEventListener('change', (e) => {
+            selectedFiles = Array.from(e.target.files || []);
+            renderPreviews();
+        });
+
+        // 初始化
+        renderPreviews();
+        </script>
+    </th:block>
+</body>
+</html>
+

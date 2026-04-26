@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/sidebar-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, '')}">
+<head>
+    <title th:text="${car.series.brand.brandName + ' ' + car.series.seriesName}">车辆详情</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <div class="row">
+            <div class="col-md-8">
+                <div id="carousel" class="carousel slide" th:if="${car.imageList != null && !car.imageList.isEmpty()}">
+                    <div class="carousel-inner">
+                        <div class="carousel-item" th:each="img, iterStat : ${car.imageList}" 
+                             th:classappend="${iterStat.first ? 'active' : ''}">
+                            <img th:src="${img}" class="d-block w-100" style="height: 500px; object-fit: cover; border-radius: 8px;">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+                <div class="alert alert-secondary" th:if="${car.imageList == null || car.imageList.isEmpty()}">
+                    <i class="bi bi-image"></i> 暂无图片
+                </div>
+            </div>
+            <div class="col-md-4">
+                <h2 th:text="${car.series.brand.brandName + ' ' + car.series.seriesName}"></h2>
+                <p class="text-danger fs-3 fw-bold mb-4" th:text="'¥' + ${car.carPrice} + '万'"></p>
+                <table class="table table-bordered">
+                    <tr><td><strong>出厂年份</strong></td><td th:text="${car.carYear + '年'}"></td></tr>
+                    <tr><td><strong>行驶里程</strong></td><td th:text="${car.carMileage + '万公里'}"></td></tr>
+                    <tr><td><strong>车况</strong></td><td th:text="${car.conditionDict.label}"></td></tr>
+                    <tr><td><strong>变速箱</strong></td><td th:text="${car.gearboxDict.label}"></td></tr>
+                    <tr><td><strong>驱动方式</strong></td><td th:text="${car.driveDict.label}"></td></tr>
+                    <tr><td><strong>车身颜色</strong></td><td th:text="${car.carColor}"></td></tr>
+                    <tr><td><strong>车牌号</strong></td><td th:text="${car.carLicense}"></td></tr>
+                </table>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary" th:onclick="'addFavorite(' + ${car.carId} + ')'" 
+                            th:if="${session.user != null && !isFavorite}">
+                        <i class="bi bi-heart"></i> 收藏
+                    </button>
+                    <button class="btn btn-secondary" th:onclick="'removeFavorite(' + ${car.carId} + ')'" 
+                            th:if="${session.user != null && isFavorite}">
+                        <i class="bi bi-heart-fill"></i> 取消收藏
+                    </button>
+                    <button class="btn btn-success" th:onclick="'addCompare(' + ${car.carId} + ')'">
+                        <i class="bi bi-arrow-left-right"></i> 加入对比
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <h4>车辆描述</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <p class="mb-0" th:text="${car.carDesc != null && !car.carDesc.isEmpty() ? car.carDesc : '暂无描述'}"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4 g-4 align-items-stretch">
+            <div class="col-md-6">
+                <h4>联系信息</h4>
+                <div class="card h-95">
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><i class="bi bi-phone-fill me-2"></i>电话：13845697980</li>
+                            <li class="mb-2"><i class="bi bi-envelope-fill me-2"></i>邮箱：<a href="mailto:support@example.com">support@example.com</a></li>
+                            <li class="mb-2"><i class="bi bi-clock-fill me-2"></i>营业时间：9:00-21:00</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h4>门店地址</h4>
+                <div class="card h-95">
+                    <div class="card-body">
+                        <p class="mb-2"><i class="bi bi-map-fill me-2"></i>贵州省贵阳市-花溪区梦关汽车城-慧易车-专业二手车交易中心</p>
+                        <p class="text-muted mb-0">欢迎到店看车，提前电话预约可优先安排试驾与验车。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    
+    <th:block th:fragment="scripts">
+        <script>
+            function addFavorite(carId) {
+                $.post('/user/favorite/add', {carId: carId}, function(data) {
+                    if(data.startsWith('success')) {
+                        location.reload();
+                    } else {
+                        alert(data);
+                    }
+                });
+            }
+            function removeFavorite(carId) {
+                $.post('/user/favorite/remove', {carId: carId}, function(data) {
+                    if(data.startsWith('success')) {
+                        location.reload();
+                    } else {
+                        alert(data);
+                    }
+                });
+            }
+            function addCompare(carId) {
+                $.post('/user/compare/add', {carId: carId}, function(data) {
+                    if(data.startsWith('success')) {
+                        alert('已加入对比');
+                    } else {
+                        alert(data);
+                    }
+                });
+            }
+        </script>
+    </th:block>
+</body>
+</html>

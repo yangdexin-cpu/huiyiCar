@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'user')}">
+<head>
+    <title>编辑用户</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <h2 class="mb-4">编辑用户</h2>
+        <form id="editForm" class="content-wrapper">
+            <input type="hidden" name="id" th:value="${user.id}">
+            <div class="mb-3">
+                <label class="form-label">手机号</label>
+                <input type="text" name="phone" class="form-control" th:value="${user.phone}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">昵称</label>
+                <input type="text" name="nickname" class="form-control" th:value="${user.nickname}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">新密码（留空不改）</label>
+                <input type="password" name="password" class="form-control">
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">提交</button>
+                <a href="/admin/user/list" class="btn btn-secondary">返回</a>
+            </div>
+        </form>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script>
+            $('#editForm').submit(function(e) {
+                e.preventDefault();
+                $.post('/admin/user/update', $(this).serialize(), function(data) {
+                    if (data.startsWith('success')) {
+                        window.location.href = '/admin/user/list';
+                    } else {
+                        alert(data);
+                    }
+                });
+            });
+        </script>
+    </th:block>
+</body>
+</html>
+

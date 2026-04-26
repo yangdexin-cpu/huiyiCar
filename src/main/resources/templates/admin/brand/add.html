@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'brand')}">
+<head>
+    <title>添加品牌</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <h2 class="mb-4">添加品牌</h2>
+        <form id="addForm" enctype="multipart/form-data" class="content-wrapper">
+            <div class="mb-3">
+                <label class="form-label">品牌名称</label>
+                <input type="text" name="brandName" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Logo URL</label>
+                <input type="text" name="brandLogo" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">或上传Logo</label>
+                <input type="file" id="logoFile" name="logoFile" class="form-control" accept="image/*">
+                <div class="mt-2 d-flex align-items-center gap-3">
+                    <div id="logoPreviewWrapper"
+                         style="width: 120px; height: 120px; border: 1px dashed #d9d9d9; border-radius: 8px; overflow: hidden; position: relative; cursor: pointer;">
+                        <img id="logoPreview" src="https://via.placeholder.com/120x120?text=Logo"
+                             data-init="https://via.placeholder.com/120x120?text=Logo"
+                             alt="logo" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span id="logoRemove" title="移除"
+                              style="display: none; position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: #fff; border-radius: 50%; width: 22px; height: 22px; text-align: center; line-height: 22px; font-size: 12px; cursor: pointer;">×</span>
+                    </div>
+                    <small class="text-muted">点击预览可重新选择，单张 &lt; 2MB</small>
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">提交</button>
+                <a href="/admin/brand/list" class="btn btn-secondary">返回</a>
+            </div>
+        </form>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script>
+            $('#addForm').submit(function(e) {
+                e.preventDefault();
+                var formData = new FormData(this);
+                $.ajax({
+                    url: '/admin/brand/add',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(data) {
+                        if(data.startsWith('success')) {
+                            window.location.href = '/admin/brand/list';
+                        } else {
+                            alert(data);
+                        }
+                    }
+                });
+            });
+
+            // Logo 预览与清除
+            const logoInput = document.getElementById('logoFile');
+            const logoPreview = document.getElementById('logoPreview');
+            const logoWrapper = document.getElementById('logoPreviewWrapper');
+            const logoRemove = document.getElementById('logoRemove');
+            const logoPlaceholder = 'https://via.placeholder.com/120x120?text=Logo';
+            const logoInit = logoPreview.getAttribute('data-init') || logoPlaceholder;
+
+            logoWrapper.addEventListener('click', () => logoInput.click());
+            logoRemove.addEventListener('click', (e) => {
+                e.stopPropagation();
+                logoInput.value = '';
+                logoPreview.src = logoInit;
+                logoRemove.style.display = 'none';
+            });
+            logoInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    logoPreview.src = evt.target.result;
+                    logoRemove.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            });
+        </script>
+    </th:block>
+</body>
+</html>
+

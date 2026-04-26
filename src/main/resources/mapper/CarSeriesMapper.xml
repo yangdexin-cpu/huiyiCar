@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.huiyicar.mapper.CarSeriesMapper">
+    <resultMap id="BaseResultMap" type="com.example.huiyicar.entity.CarSeries">
+        <id column="series_id" property="seriesId"/>
+        <result column="brand_id" property="brandId"/>
+        <result column="series_name" property="seriesName"/>
+        <result column="series_desc" property="seriesDesc"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <association property="brand" javaType="com.example.huiyicar.entity.CarBrand">
+            <id column="brand_id" property="brandId"/>
+            <result column="brand_name" property="brandName"/>
+            <result column="brand_logo" property="brandLogo"/>
+        </association>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT s.*, b.brand_name, b.brand_logo
+        FROM car_series s
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        ORDER BY s.brand_id, s.series_name
+    </select>
+
+    <select id="findByBrandId" resultMap="BaseResultMap">
+        SELECT s.*, b.brand_name, b.brand_logo
+        FROM car_series s
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        WHERE s.brand_id = #{brandId}
+        ORDER BY s.series_name
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT s.*, b.brand_name, b.brand_logo
+        FROM car_series s
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        WHERE s.series_id = #{seriesId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="seriesId">
+        INSERT INTO car_series (brand_id, series_name, series_desc)
+        VALUES (#{brandId}, #{seriesName}, #{seriesDesc})
+    </insert>
+
+    <update id="update">
+        UPDATE car_series
+        <set>
+            <if test="brandId != null">brand_id = #{brandId},</if>
+            <if test="seriesName != null">series_name = #{seriesName},</if>
+            <if test="seriesDesc != null">series_desc = #{seriesDesc},</if>
+        </set>
+        WHERE series_id = #{seriesId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM car_series WHERE series_id = #{seriesId}
+    </delete>
+</mapper>
+

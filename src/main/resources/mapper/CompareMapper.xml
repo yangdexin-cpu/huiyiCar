@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.huiyicar.mapper.CompareMapper">
+    <resultMap id="BaseResultMap" type="com.example.huiyicar.entity.Compare">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="car_id" property="carId"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="created_at" property="createdAt"/>
+        <association property="carInfo" javaType="com.example.huiyicar.entity.CarInfo">
+            <id column="car_id" property="carId"/>
+            <result column="car_year" property="carYear"/>
+            <result column="car_mileage" property="carMileage"/>
+            <result column="car_price" property="carPrice"/>
+            <result column="car_color" property="carColor"/>
+            <result column="car_images" property="carImages"/>
+            <result column="car_desc" property="carDesc"/>
+            <association property="series" javaType="com.example.huiyicar.entity.CarSeries">
+                <id column="series_id" property="seriesId"/>
+                <result column="series_name" property="seriesName"/>
+                <association property="brand" javaType="com.example.huiyicar.entity.CarBrand">
+                    <id column="brand_id" property="brandId"/>
+                    <result column="brand_name" property="brandName"/>
+                </association>
+            </association>
+            <association property="conditionDict" javaType="com.example.huiyicar.entity.Dictionary">
+                <id column="condition_dict_id" property="id"/>
+                <result column="condition_label" property="label"/>
+            </association>
+            <association property="gearboxDict" javaType="com.example.huiyicar.entity.Dictionary">
+                <id column="gearbox_dict_id" property="id"/>
+                <result column="gearbox_label" property="label"/>
+            </association>
+            <association property="driveDict" javaType="com.example.huiyicar.entity.Dictionary">
+                <id column="drive_dict_id" property="id"/>
+                <result column="drive_label" property="label"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findByUserId" resultMap="BaseResultMap">
+        SELECT c.id, c.user_id, c.car_id, c.sort_order, c.created_at,
+               ci.car_year, ci.car_mileage, ci.car_price, ci.car_color, ci.car_images, ci.car_desc,
+               ci.series_id, ci.condition_dict_id, ci.gearbox_dict_id, ci.drive_dict_id,
+               s.series_name, s.brand_id, b.brand_name,
+               d1.label as condition_label, d2.label as gearbox_label, d3.label as drive_label
+        FROM compare c
+        LEFT JOIN car_info ci ON c.car_id = ci.car_id
+        LEFT JOIN car_series s ON ci.series_id = s.series_id
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        LEFT JOIN dictionary d1 ON ci.condition_dict_id = d1.id
+        LEFT JOIN dictionary d2 ON ci.gearbox_dict_id = d2.id
+        LEFT JOIN dictionary d3 ON ci.drive_dict_id = d3.id
+        WHERE c.user_id = #{userId}
+        ORDER BY c.sort_order, c.created_at
+    </select>
+
+    <select id="findByGuest" resultMap="BaseResultMap">
+        SELECT c.id, c.user_id, c.car_id, c.sort_order, c.created_at,
+               ci.car_year, ci.car_mileage, ci.car_price, ci.car_color, ci.car_images, ci.car_desc,
+               ci.series_id, ci.condition_dict_id, ci.gearbox_dict_id, ci.drive_dict_id,
+               s.series_name, s.brand_id, b.brand_name,
+               d1.label as condition_label, d2.label as gearbox_label, d3.label as drive_label
+        FROM compare c
+        LEFT JOIN car_info ci ON c.car_id = ci.car_id
+        LEFT JOIN car_series s ON ci.series_id = s.series_id
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        LEFT JOIN dictionary d1 ON ci.condition_dict_id = d1.id
+        LEFT JOIN dictionary d2 ON ci.gearbox_dict_id = d2.id
+        LEFT JOIN dictionary d3 ON ci.drive_dict_id = d3.id
+        WHERE c.user_id IS NULL
+        ORDER BY c.sort_order, c.created_at
+    </select>
+
+    <select id="findByUserIdAndCarId" resultMap="BaseResultMap">
+        SELECT * FROM compare 
+        WHERE (user_id = #{userId} OR (#{userId} IS NULL AND user_id IS NULL))
+        AND car_id = #{carId}
+        LIMIT 1
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO compare (user_id, car_id, sort_order)
+        VALUES (#{userId}, #{carId}, #{sortOrder})
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM compare WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByUserIdAndCarId">
+        DELETE FROM compare 
+        WHERE (user_id = #{userId} OR (#{userId} IS NULL AND user_id IS NULL))
+        AND car_id = #{carId}
+    </delete>
+
+    <delete id="deleteByUserId">
+        DELETE FROM compare WHERE user_id = #{userId}
+    </delete>
+</mapper>
+

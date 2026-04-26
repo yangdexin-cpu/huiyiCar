@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'admin')}">
+<head>
+    <title>添加管理员</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <h2 class="mb-4">添加管理员</h2>
+        <form id="addForm" class="content-wrapper">
+            <div class="mb-3">
+                <label class="form-label">用户名</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">密码</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">姓名</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">电话</label>
+                <input type="text" name="phone" class="form-control">
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">提交</button>
+                <a href="/admin/admin/list" class="btn btn-secondary">返回</a>
+            </div>
+        </form>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script>
+            $('#addForm').submit(function(e) {
+                e.preventDefault();
+                $.post('/admin/admin/add', $(this).serialize(), function(data) {
+                    if(data.startsWith('success')) {
+                        window.location.href = '/admin/admin/list';
+                    } else {
+                        alert(data);
+                    }
+                });
+            });
+        </script>
+    </th:block>
+</body>
+</html>
+

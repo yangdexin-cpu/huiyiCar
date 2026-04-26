@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.huiyicar.mapper.CarInfoMapper">
+    <resultMap id="BaseResultMap" type="com.example.huiyicar.entity.CarInfo">
+        <id column="car_id" property="carId"/>
+        <result column="series_id" property="seriesId"/>
+        <result column="car_year" property="carYear"/>
+        <result column="car_mileage" property="carMileage"/>
+        <result column="condition_dict_id" property="conditionDictId"/>
+        <result column="gearbox_dict_id" property="gearboxDictId"/>
+        <result column="drive_dict_id" property="driveDictId"/>
+        <result column="car_price" property="carPrice"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="car_color" property="carColor"/>
+        <result column="car_license" property="carLicense"/>
+        <result column="car_desc" property="carDesc"/>
+        <result column="car_images" property="carImages"/>
+        <result column="is_on_sale" property="isOnSale"/>
+        <result column="admin_id" property="adminId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <association property="series" javaType="com.example.huiyicar.entity.CarSeries">
+            <id column="series_id" property="seriesId"/>
+            <result column="series_name" property="seriesName"/>
+            <association property="brand" javaType="com.example.huiyicar.entity.CarBrand">
+                <id column="brand_id" property="brandId"/>
+                <result column="brand_name" property="brandName"/>
+            </association>
+        </association>
+        <association property="conditionDict" javaType="com.example.huiyicar.entity.Dictionary">
+            <id column="condition_dict_id" property="id"/>
+            <result column="condition_label" property="label"/>
+        </association>
+        <association property="gearboxDict" javaType="com.example.huiyicar.entity.Dictionary">
+            <id column="gearbox_dict_id" property="id"/>
+            <result column="gearbox_label" property="label"/>
+        </association>
+        <association property="driveDict" javaType="com.example.huiyicar.entity.Dictionary">
+            <id column="drive_dict_id" property="id"/>
+            <result column="drive_label" property="label"/>
+        </association>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT c.*, s.series_name, s.brand_id, b.brand_name,
+               d1.label as condition_label, d2.label as gearbox_label, d3.label as drive_label
+        FROM car_info c
+        LEFT JOIN car_series s ON c.series_id = s.series_id
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        LEFT JOIN dictionary d1 ON c.condition_dict_id = d1.id
+        LEFT JOIN dictionary d2 ON c.gearbox_dict_id = d2.id
+        LEFT JOIN dictionary d3 ON c.drive_dict_id = d3.id
+        ORDER BY c.create_time DESC
+    </select>
+
+    <select id="searchAdmin" resultMap="BaseResultMap">
+        SELECT c.*, s.series_name, s.brand_id, b.brand_name,
+               d1.label as condition_label, d2.label as gearbox_label, d3.label as drive_label
+        FROM car_info c
+        LEFT JOIN car_series s ON c.series_id = s.series_id
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        LEFT JOIN dictionary d1 ON c.condition_dict_id = d1.id
+        LEFT JOIN dictionary d2 ON c.gearbox_dict_id = d2.id
+        LEFT JOIN dictionary d3 ON c.drive_dict_id = d3.id
+        <where>
+            <if test="keyword != null and keyword != ''">
+                (s.series_name LIKE CONCAT('%', #{keyword}, '%')
+                OR b.brand_name LIKE CONCAT('%', #{keyword}, '%')
+                OR c.car_license LIKE CONCAT('%', #{keyword}, '%')
+                OR c.car_color LIKE CONCAT('%', #{keyword}, '%')
+                OR CAST(c.car_year AS CHAR) LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY c.create_time DESC
+    </select>
+
+    <select id="findOnSale" resultMap="BaseResultMap">
+        SELECT c.*, s.series_name, s.brand_id, b.brand_name,
+               d1.label as condition_label, d2.label as gearbox_label, d3.label as drive_label
+        FROM car_info c
+        LEFT JOIN car_series s ON c.series_id = s.series_id
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        LEFT JOIN dictionary d1 ON c.condition_dict_id = d1.id
+        LEFT JOIN dictionary d2 ON c.gearbox_dict_id = d2.id
+        LEFT JOIN dictionary d3 ON c.drive_dict_id = d3.id
+        WHERE c.is_on_sale = 1
+        ORDER BY c.create_time DESC
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT c.*, s.series_name, s.brand_id, b.brand_name,
+               d1.label as condition_label, d2.label as gearbox_label, d3.label as drive_label
+        FROM car_info c
+        LEFT JOIN car_series s ON c.series_id = s.series_id
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        LEFT JOIN dictionary d1 ON c.condition_dict_id = d1.id
+        LEFT JOIN dictionary d2 ON c.gearbox_dict_id = d2.id
+        LEFT JOIN dictionary d3 ON c.drive_dict_id = d3.id
+        WHERE c.car_id = #{carId}
+    </select>
+
+    <select id="findBySeriesId" resultMap="BaseResultMap">
+        SELECT c.*, s.series_name, s.brand_id, b.brand_name,
+               d1.label as condition_label, d2.label as gearbox_label, d3.label as drive_label
+        FROM car_info c
+        LEFT JOIN car_series s ON c.series_id = s.series_id
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        LEFT JOIN dictionary d1 ON c.condition_dict_id = d1.id
+        LEFT JOIN dictionary d2 ON c.gearbox_dict_id = d2.id
+        LEFT JOIN dictionary d3 ON c.drive_dict_id = d3.id
+        WHERE c.series_id = #{seriesId} AND c.is_on_sale = 1
+        ORDER BY c.create_time DESC
+    </select>
+
+    <select id="findByBrandId" resultMap="BaseResultMap">
+        SELECT c.*, s.series_name, s.brand_id, b.brand_name,
+               d1.label as condition_label, d2.label as gearbox_label, d3.label as drive_label
+        FROM car_info c
+        LEFT JOIN car_series s ON c.series_id = s.series_id
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        LEFT JOIN dictionary d1 ON c.condition_dict_id = d1.id
+        LEFT JOIN dictionary d2 ON c.gearbox_dict_id = d2.id
+        LEFT JOIN dictionary d3 ON c.drive_dict_id = d3.id
+        WHERE b.brand_id = #{brandId} AND c.is_on_sale = 1
+        ORDER BY c.create_time DESC
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        SELECT c.*, s.series_name, s.brand_id, b.brand_name,
+               d1.label as condition_label, d2.label as gearbox_label, d3.label as drive_label
+        FROM car_info c
+        LEFT JOIN car_series s ON c.series_id = s.series_id
+        LEFT JOIN car_brand b ON s.brand_id = b.brand_id
+        LEFT JOIN dictionary d1 ON c.condition_dict_id = d1.id
+        LEFT JOIN dictionary d2 ON c.gearbox_dict_id = d2.id
+        LEFT JOIN dictionary d3 ON c.drive_dict_id = d3.id
+        WHERE c.is_on_sale = 1
+        <if test="keyword != null and keyword != ''">
+            AND (s.series_name LIKE CONCAT('%', #{keyword}, '%') 
+            OR b.brand_name LIKE CONCAT('%', #{keyword}, '%')
+            OR c.car_desc LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        <if test="brandId != null">
+            AND b.brand_id = #{brandId}
+        </if>
+        <if test="seriesId != null">
+            AND s.series_id = #{seriesId}
+        </if>
+        <if test="minPrice != null">
+            AND c.car_price &gt;= #{minPrice}
+        </if>
+        <if test="maxPrice != null">
+            AND c.car_price &lt;= #{maxPrice}
+        </if>
+        ORDER BY c.create_time DESC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="carId">
+        INSERT INTO car_info (series_id, car_year, car_mileage, condition_dict_id, gearbox_dict_id,
+                             drive_dict_id, car_price, original_price, car_color, car_license,
+                             car_desc, car_images, is_on_sale, admin_id)
+        VALUES (#{seriesId}, #{carYear}, #{carMileage}, #{conditionDictId}, #{gearboxDictId},
+                #{driveDictId}, #{carPrice}, #{originalPrice}, #{carColor}, #{carLicense},
+                #{carDesc}, #{carImages}, #{isOnSale}, #{adminId})
+    </insert>
+
+    <update id="update">
+        UPDATE car_info
+        <set>
+            <if test="seriesId != null">series_id = #{seriesId},</if>
+            <if test="carYear != null">car_year = #{carYear},</if>
+            <if test="carMileage != null">car_mileage = #{carMileage},</if>
+            <if test="conditionDictId != null">condition_dict_id = #{conditionDictId},</if>
+            <if test="gearboxDictId != null">gearbox_dict_id = #{gearboxDictId},</if>
+            <if test="driveDictId != null">drive_dict_id = #{driveDictId},</if>
+            <if test="carPrice != null">car_price = #{carPrice},</if>
+            <if test="originalPrice != null">original_price = #{originalPrice},</if>
+            <if test="carColor != null">car_color = #{carColor},</if>
+            <if test="carLicense != null">car_license = #{carLicense},</if>
+            <if test="carDesc != null">car_desc = #{carDesc},</if>
+            <if test="carImages != null">car_images = #{carImages},</if>
+            <if test="isOnSale != null">is_on_sale = #{isOnSale},</if>
+        </set>
+        WHERE car_id = #{carId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM car_info WHERE car_id = #{carId}
+    </delete>
+</mapper>
+

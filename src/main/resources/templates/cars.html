@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/sidebar-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'cars')}">
+<head>
+    <title>车辆列表</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <h2 class="mb-4">车辆列表</h2>
+        
+        <form method="get" action="/cars" class="mb-4">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <input type="text" name="keyword" class="form-control" placeholder="输入名称/系列搜索" th:value="${keyword}">
+                </div>
+                <div class="col-md-2">
+                    <select name="brandId" class="form-select">
+                        <option value="">全部品牌</option>
+                        <option th:each="brand : ${brands}" th:value="${brand.brandId}" 
+                                th:text="${brand.brandName}" th:selected="${brandId == brand.brandId}"></option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="minPrice" class="form-control" placeholder="最低价(万)" th:value="${minPrice}">
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="maxPrice" class="form-control" placeholder="最高价(万)" th:value="${maxPrice}">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">搜索</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="row">
+            <div class="col-md-4 col-sm-6 mb-4" th:each="car : ${pageInfo.list}">
+                <div class="card car-card h-100">
+                    <img th:src="${car.imageList != null && !car.imageList.isEmpty() ? car.imageList[0] : '/static/no-image.jpg'}" 
+                         class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${car.series.brand.brandName + ' ' + car.series.seriesName}"></h5>
+                        <p class="text-muted small" th:text="${car.carYear + '年 | ' + car.carMileage + '万公里'}"></p>
+                        <p class="text-danger fw-bold fs-5" th:text="'¥' + ${car.carPrice} + '万'"></p>
+                        <div class="d-grid gap-2">
+                            <a th:href="@{/car/{id}(id=${car.carId})}" class="btn btn-primary btn-sm">查看详情</a>
+                            <button class="btn btn-success btn-sm" th:onclick="'addCompare(' + ${car.carId} + ')'">加入对比</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav th:if="${pageInfo.pages > 1}" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item" th:classappend="${pageInfo.pageNum == 1 ? 'disabled' : ''}">
+                    <a class="page-link" th:href="@{/cars(pageNum=${pageInfo.pageNum - 1}, keyword=${keyword}, brandId=${brandId}, minPrice=${minPrice}, maxPrice=${maxPrice})}">上一页</a>
+                </li>
+                <li class="page-item" th:each="i : ${#numbers.sequence(1, pageInfo.pages)}" 
+                    th:classappend="${i == pageInfo.pageNum ? 'active' : ''}">
+                    <a class="page-link" th:href="@{/cars(pageNum=${i}, keyword=${keyword}, brandId=${brandId}, minPrice=${minPrice}, maxPrice=${maxPrice})}" th:text="${i}"></a>
+                </li>
+                <li class="page-item" th:classappend="${pageInfo.pageNum == pageInfo.pages ? 'disabled' : ''}">
+                    <a class="page-link" th:href="@{/cars(pageNum=${pageInfo.pageNum + 1}, keyword=${keyword}, brandId=${brandId}, minPrice=${minPrice}, maxPrice=${maxPrice})}">下一页</a>
+                </li>
+            </ul>
+        </nav>
+    </th:block>
+    
+    <th:block th:fragment="scripts">
+        <script>
+            function addCompare(carId) {
+                $.post('/user/compare/add', {carId: carId}, function(data) {
+                    if(data.startsWith('success')) {
+                        alert('已加入对比');
+                    } else {
+                        alert(data);
+                    }
+                });
+            }
+        </script>
+    </th:block>
+</body>
+</html>

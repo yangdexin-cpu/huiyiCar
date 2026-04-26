@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/sidebar-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'favorites')}">
+<head>
+    <title>我的收藏</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">我的收藏</h2>
+            <small class="text-muted" th:if="${favorites != null}" th:text="'共 ' + ${favorites.size()} + ' 条'"></small>
+        </div>
+
+        <div class="row" th:if="${favorites != null && !favorites.isEmpty()}">
+            <div class="col-md-4 col-sm-6 mb-4" th:each="fav : ${favorites}">
+                <div class="card car-card h-100">
+                    <img th:if="${fav.carInfo.imageList != null && !fav.carInfo.imageList.isEmpty()}"
+                         th:src="${fav.carInfo.imageList[0]}"
+                         class="card-img-top"
+                         style="height: 200px; object-fit: cover;"
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2RkZCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+5paw5Yqg5Zu+54mH5omL5py6PC90ZXh0Pjwvc3ZnPg==';">
+                    <div th:if="${fav.carInfo.imageList == null || fav.carInfo.imageList.isEmpty()}"
+                         class="card-img-top bg-light d-flex align-items-center justify-content-center"
+                         style="height: 200px;">
+                        <i class="bi bi-image text-muted" style="font-size: 48px;"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title" th:text="${fav.carInfo.series.brand.brandName + ' ' + fav.carInfo.series.seriesName}"></h5>
+                        <p class="text-muted small" th:text="${fav.carInfo.carYear + '年 | ' + fav.carInfo.carMileage + '万公里'}"></p>
+                        <p class="text-danger fw-bold" th:text="'¥' + ${fav.carInfo.carPrice} + '万'"></p>
+                        <div class="mt-auto d-grid gap-2">
+                            <a th:href="@{/car/{id}(id=${fav.carInfo.carId})}" class="btn btn-primary btn-sm">查看详情</a>
+                            <button class="btn btn-outline-danger btn-sm" th:onclick="'removeFavorite(' + ${fav.carInfo.carId} + ')'">
+                                <i class="bi bi-heartbreak"></i> 取消收藏
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info" th:if="${favorites == null || favorites.isEmpty()}">
+            <i class="bi bi-info-circle"></i> 暂无收藏，去浏览喜欢的车辆吧！
+        </div>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script>
+            function removeFavorite(carId) {
+                if(confirm('确定要取消收藏吗？')) {
+                    $.post('/user/favorite/remove', {carId: carId}, function(data) {
+                        if(data.startsWith('success')) {
+                            location.reload();
+                        } else {
+                            alert(data);
+                        }
+                    });
+                }
+            }
+        </script>
+    </th:block>
+</body>
+</html>
+

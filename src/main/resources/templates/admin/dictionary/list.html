@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'dictionary')}">
+<head>
+    <title>数据字典管理</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <div class="d-flex justify-content-between mb-4">
+            <h2 class="mb-0">数据字典管理</h2>
+            <a href="/admin/dictionary/add" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> 添加字典
+            </a>
+        </div>
+        <form class="row g-3 align-items-center mb-3" method="get" action="/admin/dictionary/list">
+            <div class="col-md-4">
+                <input type="text" class="form-control" name="keyword" placeholder="标签/值 关键词"
+                       th:value="${keyword}">
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-search"></i> 搜索</button>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>类型</th>
+                        <th>标签</th>
+                        <th>值</th>
+                        <th>排序</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="dict : ${dictionaries}">
+                        <td th:text="${dict.id}"></td>
+                        <td th:text="${dict.type}"></td>
+                        <td th:text="${dict.label}"></td>
+                        <td th:text="${dict.value}"></td>
+                        <td th:text="${dict.sort}"></td>
+                        <td>
+                            <a th:href="@{/admin/dictionary/edit/{id}(id=${dict.id})}" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil"></i> 编辑
+                            </a>
+                            <button class="btn btn-sm btn-danger" th:onclick="'deleteDict(' + ${dict.id} + ')'">
+                                <i class="bi bi-trash"></i> 删除
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script>
+            function deleteDict(id) {
+                if(confirm('确定删除吗？')) {
+                    $.post('/admin/dictionary/delete', {id: id}, function(data) {
+                        if(data.startsWith('success')) {
+                            location.reload();
+                        } else {
+                            alert(data);
+                        }
+                    });
+                }
+            }
+        </script>
+    </th:block>
+</body>
+</html>
+

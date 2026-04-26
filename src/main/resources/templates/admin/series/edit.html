@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::content}, ~{::scripts}, 'series')}">
+<head>
+    <title>编辑系列</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <h2 class="mb-4">编辑系列</h2>
+        <form id="editForm" class="content-wrapper">
+            <input type="hidden" name="seriesId" th:value="${series.seriesId}">
+            <div class="mb-3">
+                <label class="form-label">品牌</label>
+                <select name="brandId" class="form-select" required>
+                    <option th:each="brand : ${brands}" th:value="${brand.brandId}" 
+                            th:text="${brand.brandName}" th:selected="${series.brandId == brand.brandId}"></option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">系列名称</label>
+                <input type="text" name="seriesName" class="form-control" th:value="${series.seriesName}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">系列描述</label>
+                <textarea name="seriesDesc" class="form-control" th:text="${series.seriesDesc}"></textarea>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">提交</button>
+                <a href="/admin/series/list" class="btn btn-secondary">返回</a>
+            </div>
+        </form>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script>
+            $('#editForm').submit(function(e) {
+                e.preventDefault();
+                $.post('/admin/series/update', $(this).serialize(), function(data) {
+                    if(data.startsWith('success')) {
+                        window.location.href = '/admin/series/list';
+                    } else {
+                        alert(data);
+                    }
+                });
+            });
+        </script>
+    </th:block>
+</body>
+</html>
+
