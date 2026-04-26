@@ -1,21 +1,31 @@
 package com.example.huiyicar.controller.admin;
 
-import com.example.huiyicar.entity.Admin;
-import com.example.huiyicar.entity.CarInfo;
-import com.example.huiyicar.service.*;
-import com.example.huiyicar.util.FileUtil;
-import com.github.pagehelper.PageInfo;
-import jakarta.servlet.http.HttpSession;
+import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.math.BigDecimal;
-import java.util.List;
+import com.example.huiyicar.common.Result;
+import com.example.huiyicar.entity.Admin;
+import com.example.huiyicar.entity.CarInfo;
+import com.example.huiyicar.service.CarInfoService;
+import com.example.huiyicar.service.CarSeriesService;
+import com.example.huiyicar.service.DictionaryService;
+import com.example.huiyicar.util.FileUtil;
+import com.github.pagehelper.PageInfo;
 
-@Controller
+import jakarta.servlet.http.HttpSession;
+
+@RestController
 @RequestMapping("/admin/car")
 public class CarInfoController {
     @Autowired
@@ -26,50 +36,51 @@ public class CarInfoController {
     private DictionaryService dictionaryService;
 
     @GetMapping("/list")
-    public String list(@RequestParam(defaultValue = "1") int pageNum,
-                      @RequestParam(defaultValue = "10") int pageSize,
-                      @RequestParam(required = false) String keyword,
-                      Model model) {
+    public Result<Map<String, Object>> list(@RequestParam(defaultValue = "1") int pageNum,
+                                             @RequestParam(defaultValue = "10") int pageSize,
+                                             @RequestParam(required = false) String keyword) {
+        Map<String, Object> result = new HashMap<>();
         PageInfo<CarInfo> pageInfo;
         if (keyword != null && !keyword.isEmpty()) {
             pageInfo = carInfoService.searchForAdmin(keyword, pageNum, pageSize);
         } else {
             pageInfo = carInfoService.findAll(pageNum, pageSize);
         }
-        model.addAttribute("pageInfo", pageInfo);
-        model.addAttribute("keyword", keyword);
-        return "admin/car/list";
+        result.put("pageInfo", pageInfo);
+        result.put("keyword", keyword);
+        return Result.success(result);
     }
 
-    @GetMapping("/add")
-    public String addPage(Model model) {
-        model.addAttribute("series", carSeriesService.findAll());
-        model.addAttribute("conditions", dictionaryService.findByType("car_condition"));
-        model.addAttribute("gearboxes", dictionaryService.findByType("gearbox"));
-        model.addAttribute("drives", dictionaryService.findByType("drive"));
-        return "admin/car/add";
+    @GetMapping("/edit/{id}")
+    public Result<Map<String, Object>> editPage(@PathVariable Integer id) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("car", carInfoService.findById(id));
+        result.put("series", carSeriesService.findAll());
+        result.put("conditions", dictionaryService.findByType("car_condition"));
+        result.put("gearboxes", dictionaryService.findByType("gearbox"));
+        result.put("drives", dictionaryService.findByType("drive"));
+        return Result.success(result);
     }
 
     @PostMapping("/add")
-    @ResponseBody
-    public String add(@RequestParam Integer seriesId,
-                     @RequestParam Integer carYear,
-                     @RequestParam BigDecimal carMileage,
-                     @RequestParam Integer conditionDictId,
-                     @RequestParam Integer gearboxDictId,
-                     @RequestParam Integer driveDictId,
-                     @RequestParam BigDecimal carPrice,
-                     @RequestParam(required = false) BigDecimal originalPrice,
-                     @RequestParam String carColor,
-                     @RequestParam(required = false) String carLicense,
-                     @RequestParam(required = false) String carDesc,
-                     @RequestParam(required = false) MultipartFile[] images,
-                     @RequestParam(defaultValue = "1") Integer isOnSale,
-                     HttpSession session) {
+    public Result<CarInfo> add(@RequestParam Integer seriesId,
+                               @RequestParam Integer carYear,
+                               @RequestParam BigDecimal carMileage,
+                               @RequestParam Integer conditionDictId,
+                               @RequestParam Integer gearboxDictId,
+                               @RequestParam Integer driveDictId,
+                               @RequestParam BigDecimal carPrice,
+                               @RequestParam(required = false) BigDecimal originalPrice,
+                               @RequestParam String carColor,
+                               @RequestParam(required = false) String carLicense,
+                               @RequestParam(required = false) String carDesc,
+                               @RequestParam(required = false) MultipartFile[] images,
+                               @RequestParam(defaultValue = "1") Integer isOnSale,
+                               HttpSession session) {
         try {
             Admin admin = (Admin) session.getAttribute("admin");
             if (admin == null) {
-                return "error: 请先登录";
+                return Result.error(401, "请先登录");
             }
             
             CarInfo carInfo = new CarInfo();
@@ -93,42 +104,31 @@ public class CarInfoController {
             }
             
             carInfoService.insert(carInfo);
-            return "success";
+            return Result.success("添加成功", carInfo);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
-    @GetMapping("/edit/{id}")
-    public String editPage(@PathVariable Integer id, Model model) {
-        model.addAttribute("car", carInfoService.findById(id));
-        model.addAttribute("series", carSeriesService.findAll());
-        model.addAttribute("conditions", dictionaryService.findByType("car_condition"));
-        model.addAttribute("gearboxes", dictionaryService.findByType("gearbox"));
-        model.addAttribute("drives", dictionaryService.findByType("drive"));
-        return "admin/car/edit";
-    }
-
     @PostMapping("/update")
-    @ResponseBody
-    public String update(@RequestParam Integer carId,
-                       @RequestParam Integer seriesId,
-                       @RequestParam Integer carYear,
-                       @RequestParam BigDecimal carMileage,
-                       @RequestParam Integer conditionDictId,
-                       @RequestParam Integer gearboxDictId,
-                       @RequestParam Integer driveDictId,
-                       @RequestParam BigDecimal carPrice,
-                       @RequestParam(required = false) BigDecimal originalPrice,
-                       @RequestParam String carColor,
-                       @RequestParam(required = false) String carLicense,
-                       @RequestParam(required = false) String carDesc,
-                       @RequestParam(required = false) MultipartFile[] images,
-                       @RequestParam Integer isOnSale) {
+    public Result<CarInfo> update(@RequestParam Integer carId,
+                                  @RequestParam Integer seriesId,
+                                  @RequestParam Integer carYear,
+                                  @RequestParam BigDecimal carMileage,
+                                  @RequestParam Integer conditionDictId,
+                                  @RequestParam Integer gearboxDictId,
+                                  @RequestParam Integer driveDictId,
+                                  @RequestParam BigDecimal carPrice,
+                                  @RequestParam(required = false) BigDecimal originalPrice,
+                                  @RequestParam String carColor,
+                                  @RequestParam(required = false) String carLicense,
+                                  @RequestParam(required = false) String carDesc,
+                                  @RequestParam(required = false) MultipartFile[] images,
+                                  @RequestParam Integer isOnSale) {
         try {
             CarInfo carInfo = carInfoService.findById(carId);
             if (carInfo == null) {
-                return "error: 车辆不存在";
+                return Result.error("车辆不存在");
             }
             
             carInfo.setSeriesId(seriesId);
@@ -155,21 +155,19 @@ public class CarInfoController {
             }
             
             carInfoService.update(carInfo);
-            return "success";
+            return Result.success("更新成功", carInfo);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @PostMapping("/delete")
-    @ResponseBody
-    public String delete(@RequestParam Integer carId) {
+    public Result<Void> delete(@RequestParam Integer carId) {
         try {
             carInfoService.deleteById(carId);
-            return "success";
+            return Result.success("删除成功", null);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 }
-

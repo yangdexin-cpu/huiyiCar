@@ -1,19 +1,18 @@
 package com.example.huiyicar.controller;
 
-import com.example.huiyicar.entity.CarInfo;
-import com.example.huiyicar.entity.User;
+import com.example.huiyicar.common.Result;
+import com.example.huiyicar.entity.*;
 import com.example.huiyicar.service.*;
+import com.github.pagehelper.PageInfo;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-@Controller
+@RestController
 public class IndexController {
     @Autowired
     private CarBrandService carBrandService;
@@ -29,92 +28,94 @@ public class IndexController {
     private CompareService compareService;
 
     @GetMapping("/")
-    public String index(Model model, HttpSession session) {
+    public Result<Map<String, Object>> index(HttpSession session) {
+        Map<String, Object> result = new HashMap<>();
+        
         List<CarInfo> cars = carInfoService.findOnSale();
         if (cars.size() > 8) {
             cars = cars.subList(0, 8);
         }
-        model.addAttribute("cars", cars);
-        model.addAttribute("brands", carBrandService.findAll());
-        model.addAttribute("activeMenu", "home");
+        result.put("cars", cars);
+        result.put("brands", carBrandService.findAll());
         
-        // 统计数据
         User user = (User) session.getAttribute("user");
         if (user != null) {
-            model.addAttribute("histories", historyService.findByUserId(user.getId()));
-            model.addAttribute("compares", compareService.findByUserId(user.getId()));
+            result.put("histories", historyService.findByUserId(user.getId()));
+            result.put("compares", compareService.findByUserId(user.getId()));
         } else {
-            model.addAttribute("histories", historyService.findByGuest());
-            model.addAttribute("compares", compareService.findByGuest());
+            result.put("histories", historyService.findByGuest());
+            result.put("compares", compareService.findByGuest());
         }
-        model.addAttribute("totalCars", carInfoService.findOnSale().size());
-        return "index";
+        result.put("totalCars", carInfoService.findOnSale().size());
+        
+        return Result.success(result);
     }
 
     @GetMapping("/cars")
-    public String cars(@RequestParam(required = false) String keyword,
-                      @RequestParam(required = false) Integer brandId,
-                      @RequestParam(required = false) Integer seriesId,
-                      @RequestParam(required = false) Double minPrice,
-                      @RequestParam(required = false) Double maxPrice,
-                      @RequestParam(defaultValue = "1") int pageNum,
-                      @RequestParam(defaultValue = "12") int pageSize,
-                      Model model) {
-        model.addAttribute("pageInfo", carInfoService.search(keyword, brandId, seriesId, minPrice, maxPrice, pageNum, pageSize));
-        model.addAttribute("brands", carBrandService.findAll());
-        model.addAttribute("keyword", keyword);
-        model.addAttribute("brandId", brandId);
-        model.addAttribute("seriesId", seriesId);
-        model.addAttribute("minPrice", minPrice);
-        model.addAttribute("maxPrice", maxPrice);
-        return "cars";
+    public Result<Map<String, Object>> cars(@RequestParam(required = false) String keyword,
+                                             @RequestParam(required = false) Integer brandId,
+                                             @RequestParam(required = false) Integer seriesId,
+                                             @RequestParam(required = false) Double minPrice,
+                                             @RequestParam(required = false) Double maxPrice,
+                                             @RequestParam(defaultValue = "1") int pageNum,
+                                             @RequestParam(defaultValue = "12") int pageSize) {
+        Map<String, Object> result = new HashMap<>();
+        PageInfo<CarInfo> pageInfo = carInfoService.search(keyword, brandId, seriesId, minPrice, maxPrice, pageNum, pageSize);
+        result.put("pageInfo", pageInfo);
+        result.put("brands", carBrandService.findAll());
+        result.put("keyword", keyword);
+        result.put("brandId", brandId);
+        result.put("seriesId", seriesId);
+        result.put("minPrice", minPrice);
+        result.put("maxPrice", maxPrice);
+        return Result.success(result);
     }
 
     @GetMapping("/car/{id}")
-    public String carDetail(@PathVariable Integer id, HttpSession session, Model model) {
+    public Result<Map<String, Object>> carDetail(@PathVariable Integer id, HttpSession session) {
         CarInfo car = carInfoService.findById(id);
         if (car == null) {
-            return "redirect:/";
+            return Result.error("车辆不存在");
         }
-        model.addAttribute("car", car);
+        
+        Map<String, Object> result = new HashMap<>();
+        result.put("car", car);
         
         User user = (User) session.getAttribute("user");
         if (user != null) {
-            model.addAttribute("isFavorite", favoriteService.isFavorite(user.getId(), id));
+            result.put("isFavorite", favoriteService.isFavorite(user.getId(), id));
             historyService.addHistory(user.getId(), id);
         } else {
             historyService.addHistory(null, id);
         }
         
-        return "car-detail";
+        return Result.success(result);
     }
 
     @GetMapping("/brand/{brandId}")
-    public String brandCars(@PathVariable Integer brandId, Model model) {
-        model.addAttribute("brand", carBrandService.findById(brandId));
-        model.addAttribute("cars", carInfoService.findByBrandId(brandId));
-        model.addAttribute("series", carSeriesService.findByBrandId(brandId));
-        return "brand-cars";
+    public Result<Map<String, Object>> brandCars(@PathVariable Integer brandId) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("brand", carBrandService.findById(brandId));
+        result.put("cars", carInfoService.findByBrandId(brandId));
+        result.put("series", carSeriesService.findByBrandId(brandId));
+        return Result.success(result);
     }
 
     @GetMapping("/series/{seriesId}")
-    public String seriesCars(@PathVariable Integer seriesId, Model model) {
-        model.addAttribute("series", carSeriesService.findById(seriesId));
-        model.addAttribute("cars", carInfoService.findBySeriesId(seriesId));
-        return "series-cars";
+    public Result<Map<String, Object>> seriesCars(@PathVariable Integer seriesId) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("series", carSeriesService.findById(seriesId));
+        result.put("cars", carInfoService.findBySeriesId(seriesId));
+        return Result.success(result);
     }
 
     @GetMapping("/brands")
-    public String brands(Model model) {
-        model.addAttribute("brands", carBrandService.findAll());
-        model.addAttribute("activeMenu", "brands");
-        return "brands";
+    public Result<List<CarBrand>> brands() {
+        return Result.success(carBrandService.findAll());
     }
 
     @GetMapping("/about")
-    public String about(Model model) {
-        model.addAttribute("activeMenu", "about");
-        return "about";
+    public Result<String> about() {
+        return Result.success("关于我们页面");
     }
 }
-
