@@ -114,85 +114,85 @@ const routes = [
       {
         path: 'brand/list',
         name: 'AdminBrandList',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/brand/List.vue'),
         meta: { title: '品牌管理', requiresAdmin: true }
       },
       {
         path: 'brand/add',
         name: 'AdminBrandAdd',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/brand/Add.vue'),
         meta: { title: '添加品牌', requiresAdmin: true }
       },
       {
         path: 'brand/edit/:id',
         name: 'AdminBrandEdit',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/brand/Edit.vue'),
         meta: { title: '编辑品牌', requiresAdmin: true }
       },
       {
         path: 'series/list',
         name: 'AdminSeriesList',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/series/List.vue'),
         meta: { title: '系列管理', requiresAdmin: true }
       },
       {
         path: 'series/add',
         name: 'AdminSeriesAdd',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/series/Add.vue'),
         meta: { title: '添加系列', requiresAdmin: true }
       },
       {
         path: 'series/edit/:id',
         name: 'AdminSeriesEdit',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/series/Edit.vue'),
         meta: { title: '编辑系列', requiresAdmin: true }
       },
       {
         path: 'user/list',
         name: 'AdminUserList',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/user/List.vue'),
         meta: { title: '用户管理', requiresAdmin: true }
       },
       {
         path: 'admin/list',
         name: 'AdminAdminList',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/admin/List.vue'),
         meta: { title: '管理员管理', requiresAdmin: true }
       },
       {
         path: 'admin/add',
         name: 'AdminAdminAdd',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/admin/Add.vue'),
         meta: { title: '添加管理员', requiresAdmin: true }
       },
       {
         path: 'admin/edit/:id',
         name: 'AdminAdminEdit',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/admin/Edit.vue'),
         meta: { title: '编辑管理员', requiresAdmin: true }
       },
       {
         path: 'dictionary/list',
         name: 'AdminDictionaryList',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/dictionary/List.vue'),
         meta: { title: '数据字典', requiresAdmin: true }
       },
       {
         path: 'dictionary/add',
         name: 'AdminDictionaryAdd',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/dictionary/Add.vue'),
         meta: { title: '添加字典', requiresAdmin: true }
       },
       {
         path: 'dictionary/edit/:id',
         name: 'AdminDictionaryEdit',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/dictionary/Edit.vue'),
         meta: { title: '编辑字典', requiresAdmin: true }
       },
       {
         path: 'favorite/list',
         name: 'AdminFavoriteList',
-        component: () => import('@/views/admin/Placeholder.vue'),
+        component: () => import('@/views/admin/favorite/List.vue'),
         meta: { title: '收藏管理', requiresAdmin: true }
       }
     ]

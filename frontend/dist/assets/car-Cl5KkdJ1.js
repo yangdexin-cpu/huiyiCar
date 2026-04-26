@@ -1,0 +1,1 @@
+import{y as e}from"./index-CBOkDs_V.js";const a={getIndex(){return e.get("/")},getCars(r){return e.get("/cars",{params:r})},getCarDetail(r){return e.get(`/car/${r}`)},getBrands(){return e.get("/brands")},getBrandCars(r){return e.get(`/brand/${r}`)},getSeriesCars(r){return e.get(`/series/${r}`)},getAbout(){return e.get("/about")}};export{a as c};
