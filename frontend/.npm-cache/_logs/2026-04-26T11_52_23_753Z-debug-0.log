@@ -1,0 +1,474 @@
+0 verbose cli D:\node.exe D:\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.9.0
+2 info using node@v24.14.0
+3 silly config load:file:D:\node_modules\npm\npmrc
+4 silly config load:file:D:\大三上-软件系统结构与与架构体系Ⅰ\huiyiCar(3)\huiyiCar\frontend\.npmrc
+5 silly config load:file:C:\Users\20122\.npmrc
+6 silly config load:file:C:\Users\%USERNAME%\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install"
+9 verbose logfile logs-max:10 dir:D:\大三上-软件系统结构与与架构体系Ⅰ\huiyiCar(3)\huiyiCar\frontend\.npm-cache\_logs\2026-04-26T11_52_23_753Z-
+10 verbose logfile D:\大三上-软件系统结构与与架构体系Ⅰ\huiyiCar(3)\huiyiCar\frontend\.npm-cache\_logs\2026-04-26T11_52_23_753Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 silly idealTree buildDeps
+14 silly fetch manifest @esbuild/aix-ppc64@0.21.5
+15 silly packumentCache full:https://registry.npmjs.org/@esbuild%2faix-ppc64 cache-miss
+16 http fetch GET https://registry.npmjs.org/@esbuild%2faix-ppc64 attempt 1 failed with ECONNRESET
+17 http fetch GET 200 https://registry.npmjs.org/@esbuild%2faix-ppc64 29046ms (cache revalidated)
+18 silly packumentCache full:https://registry.npmjs.org/@esbuild%2faix-ppc64 set size:64314 disposed:false
+19 silly fetch manifest @esbuild/android-arm@0.21.5
+20 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-arm cache-miss
+21 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fandroid-arm 292ms (cache revalidated)
+22 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-arm set size:221749 disposed:false
+23 silly fetch manifest @esbuild/android-arm64@0.21.5
+24 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-arm64 cache-miss
+25 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fandroid-arm64 246ms (cache revalidated)
+26 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-arm64 set size:200684 disposed:false
+27 silly fetch manifest @esbuild/android-x64@0.21.5
+28 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-x64 cache-miss
+29 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fandroid-x64 282ms (cache revalidated)
+30 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-x64 set size:195551 disposed:false
+31 silly fetch manifest @esbuild/darwin-arm64@0.21.5
+32 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fdarwin-arm64 cache-miss
+33 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fdarwin-arm64 294ms (cache revalidated)
+34 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fdarwin-arm64 set size:197958 disposed:false
+35 silly fetch manifest @esbuild/darwin-x64@0.21.5
+36 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fdarwin-x64 cache-miss
+37 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fdarwin-x64 358ms (cache revalidated)
+38 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fdarwin-x64 set size:196195 disposed:false
+39 silly fetch manifest @esbuild/freebsd-arm64@0.21.5
+40 silly packumentCache full:https://registry.npmjs.org/@esbuild%2ffreebsd-arm64 cache-miss
+41 http fetch GET 200 https://registry.npmjs.org/@esbuild%2ffreebsd-arm64 305ms (cache revalidated)
+42 silly packumentCache full:https://registry.npmjs.org/@esbuild%2ffreebsd-arm64 set size:198853 disposed:false
+43 silly fetch manifest @esbuild/freebsd-x64@0.21.5
+44 silly packumentCache full:https://registry.npmjs.org/@esbuild%2ffreebsd-x64 cache-miss
+45 http fetch GET 200 https://registry.npmjs.org/@esbuild%2ffreebsd-x64 348ms (cache revalidated)
+46 silly packumentCache full:https://registry.npmjs.org/@esbuild%2ffreebsd-x64 set size:197070 disposed:false
+47 silly fetch manifest @esbuild/linux-arm@0.21.5
+48 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-arm cache-miss
+49 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-arm 373ms (cache revalidated)
+50 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-arm set size:195140 disposed:false
+51 silly fetch manifest @esbuild/linux-arm64@0.21.5
+52 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-arm64 cache-miss
+53 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-arm64 317ms (cache revalidated)
+54 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-arm64 set size:197274 disposed:false
+55 silly fetch manifest @esbuild/linux-ia32@0.21.5
+56 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-ia32 cache-miss
+57 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-ia32 336ms (cache revalidated)
+58 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-ia32 set size:196150 disposed:false
+59 silly fetch manifest @esbuild/linux-loong64@0.21.5
+60 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-loong64 cache-miss
+61 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-loong64 364ms (cache revalidated)
+62 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-loong64 set size:252211 disposed:false
+63 silly fetch manifest @esbuild/linux-mips64el@0.21.5
+64 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-mips64el cache-miss
+65 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-mips64el 362ms (cache revalidated)
+66 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-mips64el set size:201062 disposed:false
+67 silly fetch manifest @esbuild/linux-ppc64@0.21.5
+68 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-ppc64 cache-miss
+69 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-ppc64 915ms (cache revalidated)
+70 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-ppc64 set size:199310 disposed:false
+71 silly fetch manifest @esbuild/linux-riscv64@0.21.5
+72 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-riscv64 cache-miss
+73 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-riscv64 360ms (cache revalidated)
+74 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-riscv64 set size:198981 disposed:false
+75 silly fetch manifest @esbuild/linux-s390x@0.21.5
+76 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-s390x cache-miss
+77 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-s390x 321ms (cache revalidated)
+78 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-s390x set size:198784 disposed:false
+79 silly fetch manifest @esbuild/linux-x64@0.21.5
+80 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-x64 cache-miss
+81 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-x64 351ms (cache revalidated)
+82 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-x64 set size:195479 disposed:false
+83 silly fetch manifest @esbuild/netbsd-x64@0.21.5
+84 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fnetbsd-x64 cache-miss
+85 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fnetbsd-x64 359ms (cache revalidated)
+86 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fnetbsd-x64 set size:193883 disposed:false
+87 silly fetch manifest @esbuild/openbsd-x64@0.21.5
+88 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fopenbsd-x64 cache-miss
+89 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fopenbsd-x64 333ms (cache revalidated)
+90 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fopenbsd-x64 set size:197080 disposed:false
+91 silly fetch manifest @esbuild/sunos-x64@0.21.5
+92 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fsunos-x64 cache-miss
+93 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fsunos-x64 325ms (cache revalidated)
+94 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fsunos-x64 set size:195721 disposed:false
+95 silly fetch manifest @esbuild/win32-arm64@0.21.5
+96 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fwin32-arm64 cache-miss
+97 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fwin32-arm64 354ms (cache revalidated)
+98 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fwin32-arm64 set size:197504 disposed:false
+99 silly fetch manifest @esbuild/win32-ia32@0.21.5
+100 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fwin32-ia32 cache-miss
+101 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fwin32-ia32 358ms (cache revalidated)
+102 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fwin32-ia32 set size:196374 disposed:false
+103 silly placeDep ROOT @esbuild/aix-ppc64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+104 silly placeDep ROOT @esbuild/android-arm@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+105 silly placeDep ROOT @esbuild/android-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+106 silly placeDep ROOT @esbuild/android-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+107 silly placeDep ROOT @esbuild/darwin-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+108 silly placeDep ROOT @esbuild/darwin-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+109 silly placeDep ROOT @esbuild/freebsd-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+110 silly placeDep ROOT @esbuild/freebsd-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+111 silly placeDep ROOT @esbuild/linux-arm@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+112 silly placeDep ROOT @esbuild/linux-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+113 silly placeDep ROOT @esbuild/linux-ia32@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+114 silly placeDep ROOT @esbuild/linux-loong64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+115 silly placeDep ROOT @esbuild/linux-mips64el@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+116 silly placeDep ROOT @esbuild/linux-ppc64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+117 silly placeDep ROOT @esbuild/linux-riscv64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+118 silly placeDep ROOT @esbuild/linux-s390x@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+119 silly placeDep ROOT @esbuild/linux-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+120 silly placeDep ROOT @esbuild/netbsd-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+121 silly placeDep ROOT @esbuild/openbsd-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+122 silly placeDep ROOT @esbuild/sunos-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+123 silly placeDep ROOT @esbuild/win32-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+124 silly placeDep ROOT @esbuild/win32-ia32@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+125 silly fetch manifest fsevents@~2.3.2
+126 silly packumentCache full:https://registry.npmjs.org/fsevents cache-miss
+127 http fetch GET 200 https://registry.npmjs.org/fsevents 289ms (cache revalidated)
+128 silly packumentCache full:https://registry.npmjs.org/fsevents set size:182472 disposed:false
+129 silly fetch manifest @rollup/rollup-darwin-arm64@4.60.2
+130 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 cache-miss
+131 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 323ms (cache revalidated)
+132 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 set size:334013 disposed:false
+133 silly fetch manifest @rollup/rollup-android-arm64@4.60.2
+134 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm64 cache-miss
+135 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-android-arm64 354ms (cache revalidated)
+136 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm64 set size:335499 disposed:false
+137 silly fetch manifest @rollup/rollup-win32-arm64-msvc@4.60.2
+138 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc cache-miss
+139 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc 357ms (cache revalidated)
+140 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc set size:338858 disposed:false
+141 silly fetch manifest @rollup/rollup-freebsd-arm64@4.60.2
+142 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 cache-miss
+143 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 713ms (cache revalidated)
+144 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 set size:183704 disposed:false
+145 silly fetch manifest @rollup/rollup-linux-arm64-gnu@4.60.2
+146 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu cache-miss
+147 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu 351ms (cache revalidated)
+148 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu set size:341084 disposed:false
+149 silly fetch manifest @rollup/rollup-linux-arm64-musl@4.60.2
+150 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl cache-miss
+151 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl 1264ms (cache revalidated)
+152 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl set size:296459 disposed:false
+153 silly fetch manifest @rollup/rollup-android-arm-eabi@4.60.2
+154 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi cache-miss
+155 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi 355ms (cache revalidated)
+156 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi set size:338865 disposed:false
+157 silly fetch manifest @rollup/rollup-linux-arm-gnueabihf@4.60.2
+158 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf cache-miss
+159 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf 301ms (cache revalidated)
+160 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf set size:344529 disposed:false
+161 silly fetch manifest @rollup/rollup-linux-arm-musleabihf@4.60.2
+162 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf cache-miss
+163 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf 335ms (cache revalidated)
+164 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf set size:238694 disposed:false
+165 silly fetch manifest @rollup/rollup-win32-ia32-msvc@4.60.2
+166 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc cache-miss
+167 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc 367ms (cache revalidated)
+168 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc set size:337389 disposed:false
+169 silly fetch manifest @rollup/rollup-linux-loong64-gnu@4.60.2
+170 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu cache-miss
+171 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu 350ms (cache revalidated)
+172 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu set size:65514 disposed:false
+173 silly fetch manifest @rollup/rollup-linux-loong64-musl@4.60.2
+174 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-musl cache-miss
+175 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-loong64-musl 389ms (cache revalidated)
+176 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-musl set size:27506 disposed:false
+177 silly fetch manifest @rollup/rollup-linux-riscv64-gnu@4.60.2
+178 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu cache-miss
+179 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu 338ms (cache revalidated)
+180 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu set size:267201 disposed:false
+181 silly fetch manifest @rollup/rollup-linux-riscv64-musl@4.60.2
+182 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl cache-miss
+183 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl 349ms (cache revalidated)
+184 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl set size:113171 disposed:false
+185 silly fetch manifest @rollup/rollup-linux-ppc64-gnu@4.60.2
+186 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu cache-miss
+187 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu 2036ms (cache revalidated)
+188 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu set size:85764 disposed:false
+189 silly fetch manifest @rollup/rollup-linux-ppc64-musl@4.60.2
+190 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-musl cache-miss
+191 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-musl 363ms (cache revalidated)
+192 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-musl set size:27278 disposed:false
+193 silly fetch manifest @rollup/rollup-linux-s390x-gnu@4.60.2
+194 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu cache-miss
+195 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu 1300ms (cache revalidated)
+196 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu set size:240933 disposed:false
+197 silly fetch manifest @rollup/rollup-darwin-x64@4.60.2
+198 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-x64 cache-miss
+199 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-darwin-x64 347ms (cache revalidated)
+200 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-x64 set size:329247 disposed:false
+201 silly fetch manifest @rollup/rollup-freebsd-x64@4.60.2
+202 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 cache-miss
+203 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 328ms (cache revalidated)
+204 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 set size:181830 disposed:false
+205 silly fetch manifest @rollup/rollup-linux-x64-gnu@4.60.2
+206 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu cache-miss
+207 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu 357ms (cache revalidated)
+208 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu set size:336253 disposed:false
+209 silly fetch manifest @rollup/rollup-linux-x64-musl@4.60.2
+210 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl cache-miss
+211 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl 375ms (cache revalidated)
+212 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl set size:335593 disposed:false
+213 silly fetch manifest @rollup/rollup-openbsd-x64@4.60.2
+214 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openbsd-x64 cache-miss
+215 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-openbsd-x64 306ms (cache revalidated)
+216 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openbsd-x64 set size:26573 disposed:false
+217 silly fetch manifest @rollup/rollup-openharmony-arm64@4.60.2
+218 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 cache-miss
+219 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 343ms (cache revalidated)
+220 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 set size:66417 disposed:false
+221 silly placeDep ROOT @rollup/rollup-android-arm-eabi@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+222 silly placeDep ROOT @rollup/rollup-android-arm64@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+223 silly placeDep ROOT @rollup/rollup-darwin-arm64@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+224 silly placeDep ROOT @rollup/rollup-darwin-x64@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+225 silly placeDep ROOT @rollup/rollup-freebsd-arm64@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+226 silly placeDep ROOT @rollup/rollup-freebsd-x64@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+227 silly placeDep ROOT @rollup/rollup-linux-arm-gnueabihf@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+228 silly placeDep ROOT @rollup/rollup-linux-arm-musleabihf@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+229 silly placeDep ROOT @rollup/rollup-linux-arm64-gnu@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+230 silly placeDep ROOT @rollup/rollup-linux-arm64-musl@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+231 silly placeDep ROOT @rollup/rollup-linux-loong64-gnu@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+232 silly placeDep ROOT @rollup/rollup-linux-loong64-musl@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+233 silly placeDep ROOT @rollup/rollup-linux-ppc64-gnu@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+234 silly placeDep ROOT @rollup/rollup-linux-ppc64-musl@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+235 silly placeDep ROOT @rollup/rollup-linux-riscv64-gnu@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+236 silly placeDep ROOT @rollup/rollup-linux-riscv64-musl@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+237 silly placeDep ROOT @rollup/rollup-linux-s390x-gnu@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+238 silly placeDep ROOT @rollup/rollup-linux-x64-gnu@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+239 silly placeDep ROOT @rollup/rollup-linux-x64-musl@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+240 silly placeDep ROOT @rollup/rollup-openbsd-x64@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+241 silly placeDep ROOT @rollup/rollup-openharmony-arm64@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+242 silly placeDep ROOT @rollup/rollup-win32-arm64-msvc@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+243 silly placeDep ROOT @rollup/rollup-win32-ia32-msvc@4.60.2 OK for: rollup@4.60.2 want: 4.60.2
+244 silly placeDep ROOT fsevents@2.3.3 OK for: rollup@4.60.2 want: ~2.3.2
+245 silly reify mark retired [
+245 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\esbuild',
+245 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\esbuild',
+245 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\esbuild.cmd',
+245 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\esbuild.ps1'
+245 silly reify ]
+246 silly reify mark retired [
+246 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\nanoid',
+246 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\nanoid',
+246 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\nanoid.cmd',
+246 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\nanoid.ps1'
+246 silly reify ]
+247 silly reify mark retired [
+247 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\vite',
+247 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\vite',
+247 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\vite.cmd',
+247 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\vite.ps1'
+247 silly reify ]
+248 silly reify mark retired [
+248 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\rollup',
+248 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\rollup',
+248 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\rollup.cmd',
+248 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\rollup.ps1'
+248 silly reify ]
+249 silly reify mark retired [
+249 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\@babel\\parser',
+249 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\parser',
+249 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\parser.cmd',
+249 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\parser.ps1'
+249 silly reify ]
+250 silly reify moves {
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\esbuild': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.esbuild-lZgVhhiA',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\esbuild': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.esbuild-zSRyw3BO',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\esbuild.cmd': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.esbuild.cmd-mmyYlRSr',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\esbuild.ps1': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.esbuild.ps1-Bf6QVYGn',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\nanoid': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.nanoid-6tLkftxM',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\nanoid': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.nanoid-bf6VvCE2',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\nanoid.cmd': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.nanoid.cmd-TDlTrBZm',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\nanoid.ps1': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.nanoid.ps1-XxyKnx5g',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\vite': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.vite-JjZFUWOC',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\vite': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.vite-hbbtCMG4',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\vite.cmd': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.vite.cmd-RjEzbLgy',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\vite.ps1': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.vite.ps1-PmMGqNgU',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\rollup': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.rollup-t8HhreQd',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\rollup': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.rollup-apBfAGV3',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\rollup.cmd': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.rollup.cmd-SsJyz4w9',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\rollup.ps1': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.rollup.ps1-OlnJEsFd',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\@babel\\parser': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\@babel\\.parser-ShgBD7E6',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\parser': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.parser-Ro0mTYOb',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\parser.cmd': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.parser.cmd-obBEIu6T',
+250 silly reify   'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\parser.ps1': 'D:\\大三上-软件系统结构与与架构体系Ⅰ\\huiyiCar(3)\\huiyiCar\\frontend\\node_modules\\.bin\\.parser.ps1-6RNmuXnP'
+250 silly reify }
+251 silly audit bulk request {
+251 silly audit   axios: [ '1.15.2' ],
+251 silly audit   bootstrap: [ '5.3.8' ],
+251 silly audit   asynckit: [ '0.4.0' ],
+251 silly audit   'bootstrap-icons': [ '1.13.1' ],
+251 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+251 silly audit   'combined-stream': [ '1.0.8' ],
+251 silly audit   csstype: [ '3.2.3' ],
+251 silly audit   'delayed-stream': [ '1.0.0' ],
+251 silly audit   'dunder-proto': [ '1.0.1' ],
+251 silly audit   'es-define-property': [ '1.0.1' ],
+251 silly audit   'es-errors': [ '1.3.0' ],
+251 silly audit   entities: [ '7.0.1' ],
+251 silly audit   'es-object-atoms': [ '1.1.1' ],
+251 silly audit   'es-set-tostringtag': [ '2.1.0' ],
+251 silly audit   esbuild: [ '0.21.5' ],
+251 silly audit   'follow-redirects': [ '1.16.0' ],
+251 silly audit   'estree-walker': [ '2.0.2' ],
+251 silly audit   'form-data': [ '4.0.5' ],
+251 silly audit   'function-bind': [ '1.1.2' ],
+251 silly audit   'get-intrinsic': [ '1.3.0' ],
+251 silly audit   'get-proto': [ '1.0.1' ],
+251 silly audit   'has-symbols': [ '1.1.0' ],
+251 silly audit   'has-tostringtag': [ '1.0.2' ],
+251 silly audit   hasown: [ '2.0.3' ],
+251 silly audit   gopd: [ '1.2.0' ],
+251 silly audit   'math-intrinsics': [ '1.1.0' ],
+251 silly audit   'mime-db': [ '1.52.0' ],
+251 silly audit   'mime-types': [ '2.1.35' ],
+251 silly audit   'magic-string': [ '0.30.21' ],
+251 silly audit   nanoid: [ '3.3.11' ],
+251 silly audit   picocolors: [ '1.1.1' ],
+251 silly audit   postcss: [ '8.5.10' ],
+251 silly audit   'proxy-from-env': [ '2.1.0' ],
+251 silly audit   rollup: [ '4.60.2' ],
+251 silly audit   'source-map-js': [ '1.2.1' ],
+251 silly audit   vite: [ '5.4.21' ],
+251 silly audit   vue: [ '3.5.33' ],
+251 silly audit   'vue-router': [ '4.6.4' ],
+251 silly audit   '@babel/helper-validator-identifier': [ '7.28.5' ],
+251 silly audit   '@babel/helper-string-parser': [ '7.27.1' ],
+251 silly audit   '@babel/parser': [ '7.29.2' ],
+251 silly audit   '@esbuild/win32-x64': [ '0.21.5' ],
+251 silly audit   '@babel/types': [ '7.29.0' ],
+251 silly audit   '@popperjs/core': [ '2.11.8' ],
+251 silly audit   '@rollup/rollup-win32-x64-gnu': [ '4.60.2' ],
+251 silly audit   '@jridgewell/sourcemap-codec': [ '1.5.5' ],
+251 silly audit   '@types/estree': [ '1.0.8' ],
+251 silly audit   '@vitejs/plugin-vue': [ '5.2.4' ],
+251 silly audit   '@rollup/rollup-win32-x64-msvc': [ '4.60.2' ],
+251 silly audit   '@vue/compiler-core': [ '3.5.33' ],
+251 silly audit   '@vue/compiler-dom': [ '3.5.33' ],
+251 silly audit   '@vue/compiler-sfc': [ '3.5.33' ],
+251 silly audit   '@vue/devtools-api': [ '6.6.4' ],
+251 silly audit   '@vue/compiler-ssr': [ '3.5.33' ],
+251 silly audit   '@vue/reactivity': [ '3.5.33' ],
+251 silly audit   '@vue/runtime-core': [ '3.5.33' ],
+251 silly audit   '@vue/runtime-dom': [ '3.5.33' ],
+251 silly audit   '@vue/server-renderer': [ '3.5.33' ],
+251 silly audit   '@vue/shared': [ '3.5.33' ],
+251 silly audit   '@esbuild/aix-ppc64': [ '0.21.5' ],
+251 silly audit   '@esbuild/android-arm': [ '0.21.5' ],
+251 silly audit   '@esbuild/android-arm64': [ '0.21.5' ],
+251 silly audit   '@esbuild/android-x64': [ '0.21.5' ],
+251 silly audit   '@esbuild/darwin-arm64': [ '0.21.5' ],
+251 silly audit   '@esbuild/darwin-x64': [ '0.21.5' ],
+251 silly audit   '@esbuild/freebsd-arm64': [ '0.21.5' ],
+251 silly audit   '@esbuild/freebsd-x64': [ '0.21.5' ],
+251 silly audit   '@esbuild/linux-arm': [ '0.21.5' ],
+251 silly audit   '@esbuild/linux-arm64': [ '0.21.5' ],
+251 silly audit   '@esbuild/linux-ia32': [ '0.21.5' ],
+251 silly audit   '@esbuild/linux-loong64': [ '0.21.5' ],
+251 silly audit   '@esbuild/linux-mips64el': [ '0.21.5' ],
+251 silly audit   '@esbuild/linux-ppc64': [ '0.21.5' ],
+251 silly audit   '@esbuild/linux-riscv64': [ '0.21.5' ],
+251 silly audit   '@esbuild/linux-s390x': [ '0.21.5' ],
+251 silly audit   '@esbuild/linux-x64': [ '0.21.5' ],
+251 silly audit   '@esbuild/netbsd-x64': [ '0.21.5' ],
+251 silly audit   '@esbuild/openbsd-x64': [ '0.21.5' ],
+251 silly audit   '@esbuild/sunos-x64': [ '0.21.5' ],
+251 silly audit   '@esbuild/win32-arm64': [ '0.21.5' ],
+251 silly audit   '@esbuild/win32-ia32': [ '0.21.5' ],
+251 silly audit   '@rollup/rollup-android-arm-eabi': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-android-arm64': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-darwin-arm64': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-darwin-x64': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-freebsd-arm64': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-freebsd-x64': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-arm-gnueabihf': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-arm-musleabihf': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-arm64-gnu': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-arm64-musl': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-loong64-gnu': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-loong64-musl': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-ppc64-gnu': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-ppc64-musl': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-riscv64-gnu': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-riscv64-musl': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-s390x-gnu': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-x64-gnu': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-linux-x64-musl': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-openbsd-x64': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-openharmony-arm64': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-win32-arm64-msvc': [ '4.60.2' ],
+251 silly audit   '@rollup/rollup-win32-ia32-msvc': [ '4.60.2' ],
+251 silly audit   fsevents: [ '2.3.3' ]
+251 silly audit }
+252 silly packumentCache corgi:https://registry.npmjs.org/@babel%2fparser cache-miss
+253 silly packumentCache corgi:https://registry.npmjs.org/vite cache-miss
+254 silly packumentCache corgi:https://registry.npmjs.org/nanoid cache-miss
+255 silly packumentCache corgi:https://registry.npmjs.org/esbuild cache-miss
+256 silly packumentCache corgi:https://registry.npmjs.org/rollup cache-miss
+257 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 784ms
+258 silly audit report {
+258 silly audit report   esbuild: [
+258 silly audit report     {
+258 silly audit report       id: 1102341,
+258 silly audit report       url: 'https://github.com/advisories/GHSA-67mh-4wv8-2f99',
+258 silly audit report       title: 'esbuild enables any website to send any requests to the development server and read the response',
+258 silly audit report       severity: 'moderate',
+258 silly audit report       vulnerable_versions: '<=0.24.2',
+258 silly audit report       cwe: [Array],
+258 silly audit report       cvss: [Object]
+258 silly audit report     }
+258 silly audit report   ],
+258 silly audit report   vite: [
+258 silly audit report     {
+258 silly audit report       id: 1116229,
+258 silly audit report       url: 'https://github.com/advisories/GHSA-4w7w-66w2-5vf9',
+258 silly audit report       title: 'Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling',
+258 silly audit report       severity: 'moderate',
+258 silly audit report       vulnerable_versions: '<=6.4.1',
+258 silly audit report       cwe: [Array],
+258 silly audit report       cvss: [Object]
+258 silly audit report     }
+258 silly audit report   ]
+258 silly audit report }
+259 silly packumentCache corgi:https://registry.npmjs.org/esbuild cache-miss
+260 silly packumentCache corgi:https://registry.npmjs.org/vite cache-miss
+261 http fetch GET 200 https://registry.npmjs.org/esbuild 990ms (cache revalidated)
+262 silly packumentCache corgi:https://registry.npmjs.org/esbuild set size:885757 disposed:false
+263 http cache https://registry.npmjs.org/esbuild/-/esbuild-0.21.5.tgz 20ms (cache hit)
+264 http fetch GET 200 https://registry.npmjs.org/esbuild 319ms (cache revalidated)
+265 silly packumentCache corgi:https://registry.npmjs.org/esbuild set size:885757 disposed:false
+266 silly packumentCache corgi:https://registry.npmjs.org/esbuild dispose
+267 http fetch GET 200 https://registry.npmjs.org/nanoid 1417ms (cache miss)
+268 silly packumentCache corgi:https://registry.npmjs.org/nanoid set size:undefined disposed:false
+269 http cache https://registry.npmjs.org/nanoid/-/nanoid-3.3.11.tgz 13ms (cache hit)
+270 http fetch GET 200 https://registry.npmjs.org/@babel%2fparser 1795ms (cache miss)
+271 silly packumentCache corgi:https://registry.npmjs.org/@babel%2fparser set size:undefined disposed:false
+272 http fetch GET 200 https://registry.npmjs.org/@babel/parser/-/parser-7.29.2.tgz 292ms (cache revalidated)
+273 http fetch GET 200 https://registry.npmjs.org/vite 1474ms (cache revalidated)
+274 silly packumentCache corgi:https://registry.npmjs.org/vite set size:2234939 disposed:false
+275 silly packumentCache corgi:https://registry.npmjs.org/@vitejs%2fplugin-vue cache-miss
+276 http fetch GET 200 https://registry.npmjs.org/@vitejs%2fplugin-vue 408ms (cache revalidated)
+277 silly packumentCache corgi:https://registry.npmjs.org/@vitejs%2fplugin-vue set size:172728 disposed:false
+278 http fetch GET https://registry.npmjs.org/rollup attempt 1 failed with ECONNRESET
+279 http fetch GET https://registry.npmjs.org/vite attempt 1 failed with ETIMEDOUT
+280 http fetch GET 200 https://registry.npmjs.org/rollup 25005ms attempt #2 (cache miss)
+281 silly packumentCache corgi:https://registry.npmjs.org/rollup set size:undefined disposed:false
+282 http cache https://registry.npmjs.org/rollup/-/rollup-4.60.2.tgz 29ms (cache hit)
+283 http fetch GET 200 https://registry.npmjs.org/vite 34171ms (cache revalidated)
+284 silly packumentCache corgi:https://registry.npmjs.org/vite set size:2234939 disposed:false
+285 http cache https://registry.npmjs.org/vite/-/vite-5.4.21.tgz 33ms (cache hit)
+286 info run esbuild@0.21.5 postinstall node_modules/esbuild node install.js
+287 info run esbuild@0.21.5 postinstall { code: 0, signal: null }
+288 silly CHANGE node_modules/@babel/parser
+289 silly CHANGE node_modules/rollup
+290 silly CHANGE node_modules/vite
+291 silly CHANGE node_modules/nanoid
+292 silly CHANGE node_modules/esbuild
+293 verbose cwd D:\大三上-软件系统结构与与架构体系Ⅰ\huiyiCar(3)\huiyiCar\frontend
+294 verbose os Windows_NT 10.0.26200
+295 verbose node v24.14.0
+296 verbose npm  v11.9.0
+297 verbose exit 0
+298 info ok

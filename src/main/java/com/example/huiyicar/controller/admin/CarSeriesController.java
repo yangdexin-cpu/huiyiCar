@@ -1,18 +1,23 @@
 package com.example.huiyicar.controller.admin;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.huiyicar.common.Result;
 import com.example.huiyicar.entity.CarSeries;
 import com.example.huiyicar.service.CarBrandService;
 import com.example.huiyicar.service.CarSeriesService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.util.StringUtils;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
-@Controller
+@RestController
 @RequestMapping("/admin/series")
 public class CarSeriesController {
     @Autowired
@@ -21,60 +26,59 @@ public class CarSeriesController {
     private CarBrandService carBrandService;
 
     @GetMapping("/list")
-    public String list(@RequestParam(required = false) Integer brandId,
-                      @RequestParam(required = false) String keyword,
-                      Model model) {
+    public Result<Map<String, Object>> list(@RequestParam(required = false) Integer brandId,
+                                             @RequestParam(required = false) String keyword) {
+        Map<String, Object> result = new HashMap<>();
         List<CarSeries> series = brandId != null ? carSeriesService.findByBrandId(brandId) : carSeriesService.findAll();
-        if (StringUtils.hasText(keyword)) {
+        if (keyword != null && !keyword.isEmpty()) {
+            String kw = keyword;
             series = series.stream()
-                    .filter(s -> (s.getSeriesName() != null && s.getSeriesName().contains(keyword))
-                            || (s.getSeriesDesc() != null && s.getSeriesDesc().contains(keyword)))
-                    .collect(Collectors.toList());
+                    .filter(s -> (s.getSeriesName() != null && s.getSeriesName().contains(kw))
+                            || (s.getSeriesDesc() != null && s.getSeriesDesc().contains(kw)))
+                    .toList();
         }
-        model.addAttribute("series", series);
-        model.addAttribute("brands", carBrandService.findAll());
-        model.addAttribute("brandId", brandId);
-        model.addAttribute("keyword", keyword);
-        model.addAttribute("activeMenu", "series");
-        return "admin/series/list";
+        result.put("series", series);
+        result.put("brands", carBrandService.findAll());
+        result.put("brandId", brandId);
+        result.put("keyword", keyword);
+        return Result.success(result);
     }
 
-    @GetMapping("/add")
-    public String addPage(Model model) {
-        model.addAttribute("brands", carBrandService.findAll());
-        return "admin/series/add";
+    @GetMapping("/all")
+    public Result<List<CarSeries>> all(@RequestParam(required = false) Integer brandId) {
+        List<CarSeries> series = brandId != null ? carSeriesService.findByBrandId(brandId) : carSeriesService.findAll();
+        return Result.success(series);
+    }
+
+    @GetMapping("/detail/{id}")
+    public Result<Map<String, Object>> detail(@PathVariable Integer id) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("series", carSeriesService.findById(id));
+        result.put("brands", carBrandService.findAll());
+        return Result.success(result);
     }
 
     @PostMapping("/add")
-    @ResponseBody
-    public String add(@RequestParam Integer brandId,
-                     @RequestParam String seriesName,
-                     @RequestParam(required = false) String seriesDesc) {
+    public Result<CarSeries> add(@RequestParam Integer brandId,
+                                 @RequestParam String seriesName,
+                                 @RequestParam(required = false) String seriesDesc) {
         try {
             CarSeries series = new CarSeries();
             series.setBrandId(brandId);
             series.setSeriesName(seriesName);
             series.setSeriesDesc(seriesDesc);
             carSeriesService.insert(series);
-            return "success";
+            return Result.success("添加成功", series);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
-    @GetMapping("/edit/{id}")
-    public String editPage(@PathVariable Integer id, Model model) {
-        model.addAttribute("series", carSeriesService.findById(id));
-        model.addAttribute("brands", carBrandService.findAll());
-        return "admin/series/edit";
-    }
-
     @PostMapping("/update")
-    @ResponseBody
-    public String update(@RequestParam Integer seriesId,
-                        @RequestParam Integer brandId,
-                        @RequestParam String seriesName,
-                        @RequestParam(required = false) String seriesDesc) {
+    public Result<CarSeries> update(@RequestParam Integer seriesId,
+                                    @RequestParam Integer brandId,
+                                    @RequestParam String seriesName,
+                                    @RequestParam(required = false) String seriesDesc) {
         try {
             CarSeries series = new CarSeries();
             series.setSeriesId(seriesId);
@@ -82,21 +86,19 @@ public class CarSeriesController {
             series.setSeriesName(seriesName);
             series.setSeriesDesc(seriesDesc);
             carSeriesService.update(series);
-            return "success";
+            return Result.success("更新成功", series);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @PostMapping("/delete")
-    @ResponseBody
-    public String delete(@RequestParam Integer seriesId) {
+    public Result<Void> delete(@RequestParam Integer seriesId) {
         try {
             carSeriesService.deleteById(seriesId);
-            return "success";
+            return Result.success("删除成功", null);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 }
-

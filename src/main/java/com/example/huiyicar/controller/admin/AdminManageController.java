@@ -1,42 +1,54 @@
 package com.example.huiyicar.controller.admin;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.huiyicar.common.Result;
 import com.example.huiyicar.entity.Admin;
 import com.example.huiyicar.service.AdminService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import com.github.pagehelper.PageInfo;
 
-@Controller
+@RestController
 @RequestMapping("/admin/admin")
 public class AdminManageController {
     @Autowired
     private AdminService adminService;
 
     @GetMapping("/list")
-    public String list(@RequestParam(required = false) String keyword,
-                      @RequestParam(required = false) Integer status,
-                      @RequestParam(defaultValue = "1") int pageNum,
-                      @RequestParam(defaultValue = "10") int pageSize,
-                      Model model) {
-        model.addAttribute("pageInfo", adminService.search(keyword, status, pageNum, pageSize));
-        model.addAttribute("keyword", keyword);
-        model.addAttribute("status", status);
-        model.addAttribute("activeMenu", "admin");
-        return "admin/admin/list";
+    public Result<Map<String, Object>> list(@RequestParam(required = false) String keyword,
+                                              @RequestParam(required = false) Integer status,
+                                              @RequestParam(defaultValue = "1") int pageNum,
+                                              @RequestParam(defaultValue = "10") int pageSize) {
+        Map<String, Object> result = new HashMap<>();
+        PageInfo<Admin> pageInfo = adminService.search(keyword, status, pageNum, pageSize);
+        result.put("pageInfo", pageInfo);
+        result.put("keyword", keyword);
+        result.put("status", status);
+        return Result.success(result);
     }
 
-    @GetMapping("/add")
-    public String addPage() {
-        return "admin/admin/add";
+    @GetMapping("/detail/{id}")
+    public Result<Admin> detail(@PathVariable Integer id) {
+        Admin admin = adminService.findById(id);
+        if (admin == null) {
+            return Result.error("管理员不存在");
+        }
+        return Result.success(admin);
     }
 
     @PostMapping("/add")
-    @ResponseBody
-    public String add(@RequestParam String username,
-                     @RequestParam String password,
-                     @RequestParam String name,
-                     @RequestParam(required = false) String phone) {
+    public Result<Admin> add(@RequestParam String username,
+                            @RequestParam String password,
+                            @RequestParam String name,
+                            @RequestParam(required = false) String phone) {
         try {
             Admin admin = new Admin();
             admin.setUsername(username);
@@ -44,25 +56,18 @@ public class AdminManageController {
             admin.setName(name);
             admin.setPhone(phone);
             adminService.insert(admin);
-            return "success";
+            return Result.success("添加成功", admin);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
-    @GetMapping("/edit/{id}")
-    public String editPage(@PathVariable Integer id, Model model) {
-        model.addAttribute("admin", adminService.findById(id));
-        return "admin/admin/edit";
-    }
-
     @PostMapping("/update")
-    @ResponseBody
-    public String update(@RequestParam Integer id,
-                       @RequestParam String username,
-                       @RequestParam(required = false) String password,
-                       @RequestParam String name,
-                       @RequestParam(required = false) String phone) {
+    public Result<Admin> update(@RequestParam Integer id,
+                               @RequestParam String username,
+                               @RequestParam(required = false) String password,
+                               @RequestParam String name,
+                               @RequestParam(required = false) String phone) {
         try {
             Admin admin = new Admin();
             admin.setId(id);
@@ -73,32 +78,30 @@ public class AdminManageController {
             admin.setName(name);
             admin.setPhone(phone);
             adminService.update(admin);
-            return "success";
+            return Result.success("更新成功", admin);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @PostMapping("/updateStatus")
-    @ResponseBody
-    public String updateStatus(@RequestParam Integer id, @RequestParam Integer status) {
+    public Result<Void> updateStatus(@RequestParam Integer id,
+                                      @RequestParam Integer status) {
         try {
             adminService.updateStatus(id, status);
-            return "success";
+            return Result.success("更新状态成功", null);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @PostMapping("/delete")
-    @ResponseBody
-    public String delete(@RequestParam Integer id) {
+    public Result<Void> delete(@RequestParam Integer id) {
         try {
             adminService.deleteById(id);
-            return "success";
+            return Result.success("删除成功", null);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 }
-

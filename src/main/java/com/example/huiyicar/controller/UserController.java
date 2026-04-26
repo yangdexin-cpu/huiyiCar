@@ -1,19 +1,20 @@
 package com.example.huiyicar.controller;
 
-import com.example.huiyicar.entity.User;
+import com.example.huiyicar.common.Result;
+import com.example.huiyicar.entity.*;
 import com.example.huiyicar.service.*;
+import com.example.huiyicar.util.FileUtil;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.apache.commons.codec.digest.DigestUtils;
-import com.example.huiyicar.util.FileUtil;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-@Controller
+@RestController
 @RequestMapping("/user")
 public class UserController {
     @Autowired
@@ -29,71 +30,69 @@ public class UserController {
     @Autowired
     private CompareService compareService;
 
-    @GetMapping("/register")
-    public String registerPage() {
-        return "user/register";
-    }
-
     @PostMapping("/register")
-    @ResponseBody
-    public String register(@RequestParam String phone, @RequestParam String password,
-                          @RequestParam String nickname) {
+    public Result<User> register(@RequestParam String phone, @RequestParam String password,
+                                  @RequestParam String nickname) {
         try {
-            userService.register(phone, password, nickname);
-            return "success";
+            User user = userService.register(phone, password, nickname);
+            return Result.success("注册成功", user);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
-    @GetMapping("/login")
-    public String loginPage() {
-        return "user/login";
-    }
-
     @PostMapping("/login")
-    @ResponseBody
-    public String login(@RequestParam String phone, @RequestParam String password,
-                      HttpSession session) {
+    public Result<User> login(@RequestParam String phone, @RequestParam String password,
+                               HttpSession session) {
         try {
             User user = userService.login(phone, password);
+            user.setPassword(null);
             session.setAttribute("user", user);
-            return "success";
+            return Result.success("登录成功", user);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @GetMapping("/logout")
-    public String logout(HttpSession session) {
+    public Result<Void> logout(HttpSession session) {
         session.removeAttribute("user");
-        return "redirect:/";
+        return Result.success("退出成功", null);
+    }
+
+    @GetMapping("/current")
+    public Result<User> getCurrentUser(HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return Result.error(401, "未登录");
+        }
+        User dbUser = userService.findById(user.getId());
+        dbUser.setPassword(null);
+        return Result.success(dbUser);
     }
 
     @GetMapping("/profile")
-    public String profile(HttpSession session, Model model) {
+    public Result<User> profile(HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user == null) {
-            return "redirect:/user/login";
+            return Result.error(401, "未登录");
         }
-        user = userService.findById(user.getId());
-        model.addAttribute("user", user);
-        model.addAttribute("activeMenu", "profile");
-        return "user/profile";
+        User dbUser = userService.findById(user.getId());
+        dbUser.setPassword(null);
+        return Result.success(dbUser);
     }
 
     @PostMapping("/update")
-    @ResponseBody
-    public String update(@RequestParam(required = false) String nickname,
-                       @RequestParam(required = false) String password,
-                       @RequestParam(required = false) String oldPassword,
-                       @RequestParam(required = false) MultipartFile avatarFile,
-                       @RequestParam(required = false) String avatar,
-                       HttpSession session) {
+    public Result<User> update(@RequestParam(required = false) String nickname,
+                                @RequestParam(required = false) String password,
+                                @RequestParam(required = false) String oldPassword,
+                                @RequestParam(required = false) MultipartFile avatarFile,
+                                @RequestParam(required = false) String avatar,
+                                HttpSession session) {
         try {
             User sessionUser = (User) session.getAttribute("user");
             if (sessionUser == null) {
-                return "error: 未登录";
+                return Result.error(401, "未登录");
             }
             User dbUser = userService.findById(sessionUser.getId());
             User user = new User();
@@ -103,11 +102,11 @@ public class UserController {
             }
             if (password != null && !password.isEmpty()) {
                 if (oldPassword == null || oldPassword.isEmpty()) {
-                    return "error: 请输入旧密码";
+                    return Result.error("请输入旧密码");
                 }
                 String oldEnc = DigestUtils.sha256Hex(DigestUtils.sha256Hex(oldPassword));
                 if (!oldEnc.equals(dbUser.getPassword())) {
-                    return "error: 旧密码错误";
+                    return Result.error("旧密码错误");
                 }
                 user.setPassword(password);
             }
@@ -118,137 +117,126 @@ public class UserController {
                 user.setAvatar(avatar);
             }
             userService.update(user);
-            session.setAttribute("user", userService.findById(user.getId()));
-            return "success";
+            User updatedUser = userService.findById(user.getId());
+            updatedUser.setPassword(null);
+            session.setAttribute("user", updatedUser);
+            return Result.success("更新成功", updatedUser);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @GetMapping("/favorites")
-    public String favorites(HttpSession session, Model model) {
+    public Result<List<Favorite>> favorites(HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user == null) {
-            return "redirect:/user/login";
+            return Result.error(401, "未登录");
         }
-        List<com.example.huiyicar.entity.Favorite> favorites = favoriteService.findByUserId(user.getId());
-        model.addAttribute("favorites", favorites);
-        model.addAttribute("activeMenu", "favorites");
-        return "user/favorites";
+        List<Favorite> favorites = favoriteService.findByUserId(user.getId());
+        return Result.success(favorites);
     }
 
     @PostMapping("/favorite/add")
-    @ResponseBody
-    public String addFavorite(@RequestParam Integer carId, HttpSession session) {
+    public Result<Void> addFavorite(@RequestParam Integer carId, HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user == null) {
-            return "error: 请先登录";
+            return Result.error(401, "请先登录");
         }
         try {
             favoriteService.addFavorite(user.getId(), carId);
-            return "success";
+            return Result.success("收藏成功", null);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @PostMapping("/favorite/remove")
-    @ResponseBody
-    public String removeFavorite(@RequestParam Integer carId, HttpSession session) {
+    public Result<Void> removeFavorite(@RequestParam Integer carId, HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user == null) {
-            return "error: 请先登录";
+            return Result.error(401, "请先登录");
         }
         try {
             favoriteService.removeFavorite(user.getId(), carId);
-            return "success";
+            return Result.success("取消收藏成功", null);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @GetMapping("/history")
-    public String history(HttpSession session, Model model) {
+    public Result<List<History>> history(HttpSession session) {
         User user = (User) session.getAttribute("user");
-        List<com.example.huiyicar.entity.History> histories;
+        List<History> histories;
         if (user != null) {
             histories = historyService.findByUserId(user.getId());
         } else {
             histories = historyService.findByGuest();
         }
-        model.addAttribute("histories", histories);
-        model.addAttribute("activeMenu", "history");
-        return "user/history";
+        return Result.success(histories);
     }
 
     @PostMapping("/history/remove")
-    @ResponseBody
-    public String removeHistory(@RequestParam Integer carId, HttpSession session) {
+    public Result<Void> removeHistory(@RequestParam Integer carId, HttpSession session) {
         User user = (User) session.getAttribute("user");
         try {
             int result = historyService.deleteByUserIdAndCarId(user != null ? user.getId() : null, carId);
             if (result > 0) {
-                return "success";
+                return Result.success("删除成功", null);
             } else {
-                return "error: 删除失败，历史记录不存在";
+                return Result.error("删除失败，历史记录不存在");
             }
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @PostMapping("/history/clear")
-    @ResponseBody
-    public String clearHistory(HttpSession session) {
+    public Result<Void> clearHistory(HttpSession session) {
         User user = (User) session.getAttribute("user");
         try {
             historyService.clearByUserId(user != null ? user.getId() : null);
-            return "success";
+            return Result.success("清除成功", null);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @GetMapping("/compare")
-    public String compare(HttpSession session, Model model) {
+    public Result<List<Compare>> compare(HttpSession session) {
         User user = (User) session.getAttribute("user");
-        List<com.example.huiyicar.entity.Compare> compares;
+        List<Compare> compares;
         if (user != null) {
             compares = compareService.findByUserId(user.getId());
         } else {
             compares = compareService.findByGuest();
         }
-        model.addAttribute("compares", compares);
-        model.addAttribute("activeMenu", "compare");
-        return "user/compare";
+        return Result.success(compares);
     }
 
     @PostMapping("/compare/add")
-    @ResponseBody
-    public String addCompare(@RequestParam Integer carId, HttpSession session) {
+    public Result<Void> addCompare(@RequestParam Integer carId, HttpSession session) {
         User user = (User) session.getAttribute("user");
         try {
             compareService.addCompare(user != null ? user.getId() : null, carId);
-            return "success";
+            return Result.success("已加入对比", null);
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 
     @PostMapping("/compare/remove")
-    @ResponseBody
-    public String removeCompare(@RequestParam Integer carId, HttpSession session) {
+    public Result<Void> removeCompare(@RequestParam Integer carId, HttpSession session) {
         User user = (User) session.getAttribute("user");
         try {
             int result = compareService.removeCompare(user != null ? user.getId() : null, carId);
             if (result > 0) {
-                return "success";
+                return Result.success("移除成功", null);
             } else {
-                return "error: 移除失败，车辆不存在";
+                return Result.error("移除失败，车辆不存在");
             }
         } catch (Exception e) {
-            return "error: " + e.getMessage();
+            return Result.error(e.getMessage());
         }
     }
 }
-
