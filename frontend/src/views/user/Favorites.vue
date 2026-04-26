@@ -21,7 +21,7 @@
           <div v-for="fav in favorites" :key="fav.id" class="col-md-3 col-sm-6 mb-4">
             <div class="card car-card h-100">
               <div class="position-relative">
-                <img :src="fav.car && fav.car.imageList && fav.car.imageList[0] ? fav.car.imageList[0] : '/static/no-image.jpg'" 
+                <img :src="fav.car && fav.car.imageList && fav.car.imageList[0] ? fav.car.imageList[0] : 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlN2ViIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPuWKoOiAj+WbvueJh088L3RleHQ+PC9zdmc+'" 
                      class="card-img-top" style="height: 150px; object-fit: cover;">
                 <button class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1" 
                         @click="removeFavorite(fav.carId)">

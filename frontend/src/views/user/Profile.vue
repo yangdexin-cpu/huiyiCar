@@ -13,7 +13,7 @@
           <div class="col-md-4">
             <div class="card">
               <div class="card-body text-center">
-                <img :src="user.avatar || '/static/default-avatar.png'" 
+                <img :src="user.avatar || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI2MCIgZmlsbD0iIzY2N2VlYSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNTAiIHI9IjIwIiBmaWxsPSJ3aGl0ZSIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjEwNSIgcng9IjM1IiByeT0iMjUiIGZpbGw9IndoaXRlIi8+PC9zdmc+'" 
                      class="rounded-circle mb-3" style="width: 120px; height: 120px; object-fit: cover;">
                 <h5 class="card-title">{{ user.nickname }}</h5>
                 <p class="text-muted">{{ user.phone }}</p>
