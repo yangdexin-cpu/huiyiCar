@@ -43,13 +43,16 @@
                 </td>
                 <td>
                   <div class="d-flex align-items-center">
-                    <img v-if="fav.car && fav.car.imageList && fav.car.imageList[0]" 
-                         :src="fav.car.imageList[0]" 
+                    <img v-if="fav.carInfo && fav.carInfo.carImages && getFirstImage(fav.carInfo.carImages)" 
+                         :src="getFirstImage(fav.carInfo.carImages)" 
                          class="me-2" style="width: 60px; height: 40px; object-fit: cover;">
-                    <span>{{ fav.car ? (fav.car.series ? fav.car.series.brand.brandName + ' ' + fav.car.series.seriesName : fav.car.carId) : '-' }}</span>
+                    <img v-else 
+                         src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlN2ViIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPuWKoOiAj+WbvueJh088L3RleHQ+PC9zdmc+" 
+                         class="me-2" style="width: 60px; height: 40px; object-fit: cover;">
+                    <span>{{ fav.carInfo ? (fav.carInfo.series ? fav.carInfo.series.brand.brandName + ' ' + fav.carInfo.series.seriesName : fav.carInfo.carId) : '-' }}</span>
                   </div>
                 </td>
-                <td>{{ formatDate(fav.createTime) }}</td>
+                <td>{{ formatDate(fav.createdAt) }}</td>
                 <td>
                   <button class="btn btn-sm btn-outline-danger" @click="deleteFavorite(fav)">
                     删除
@@ -96,6 +99,12 @@ const pageInfo = ref(null)
 const formatDate = (dateStr) => {
   if (!dateStr) return '-'
   return new Date(dateStr).toLocaleString('zh-CN')
+}
+
+const getFirstImage = (carImages) => {
+  if (!carImages) return null
+  const images = carImages.split(',')
+  return images.length > 0 && images[0].trim() ? images[0].trim() : null
 }
 
 const loadFavorites = async (page = 1) => {
