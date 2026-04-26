@@ -25,7 +25,7 @@
                 <th style="width: 120px;">对比项</th>
                 <th v-for="c in compares" :key="c.id" class="text-center">
                   <div class="position-relative">
-                    <img :src="c.car && c.car.imageList && c.car.imageList[0] ? c.car.imageList[0] : '/static/no-image.jpg'" 
+                    <img :src="c.car && c.car.imageList && c.car.imageList[0] ? c.car.imageList[0] : 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlN2ViIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPuWKoOiAj+WbvueJh088L3RleHQ+PC9zdmc+'" 
                          style="width: 100px; height: 70px; object-fit: cover; border-radius: 4px;">
                     <button class="btn btn-sm btn-danger position-absolute top-0 end-0" 
                             @click="removeCompare(c.carId)">

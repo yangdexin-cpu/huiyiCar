@@ -40,7 +40,7 @@
               <tr v-for="car in cars" :key="car.carId">
                 <td>{{ car.carId }}</td>
                 <td>
-                  <img :src="car.imageList && car.imageList[0] ? car.imageList[0] : '/static/no-image.jpg'" 
+                  <img :src="car.imageList && car.imageList[0] ? car.imageList[0] : 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlN2ViIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPuWKoOiAj+WbvueJh088L3RleHQ+PC9zdmc+'" 
                        style="width: 60px; height: 40px; object-fit: cover;">
                 </td>
                 <td>

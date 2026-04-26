@@ -26,7 +26,7 @@
                   <img :src="img" class="d-block w-100" style="height: 400px; object-fit: cover; border-radius: 8px;">
                 </div>
                 <div v-if="!car.imageList || car.imageList.length === 0" class="carousel-item active">
-                  <img src="/static/no-image.jpg" class="d-block w-100" style="height: 400px; object-fit: cover; border-radius: 8px;">
+                  <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlN2ViIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPuWKoOiAj+WbvueJh088L3RleHQ+PC9zdmc+" class="d-block w-100" style="height: 400px; object-fit: cover; border-radius: 8px;">
                 </div>
               </div>
               <button v-if="car.imageList && car.imageList.length > 1" class="carousel-control-prev" type="button" data-bs-target="#carCarousel" data-bs-slide="prev">

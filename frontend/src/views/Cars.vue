@@ -43,7 +43,7 @@
         <div class="row">
           <div v-for="car in cars" :key="car.carId" class="col-md-3 col-sm-6 mb-4">
             <div class="card car-card h-100">
-              <img :src="car.imageList && car.imageList.length > 0 ? car.imageList[0] : '/static/no-image.jpg'" 
+              <img :src="car.imageList && car.imageList.length > 0 ? car.imageList[0] : 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlN2ViIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPuWKoOiAj+WbvueJh088L3RleHQ+PC9zdmc+'" 
                    class="card-img-top" style="height: 180px; object-fit: cover;">
               <div class="card-body">
                 <h5 class="card-title">{{ car.series ? car.series.brand.brandName + ' ' + car.series.seriesName : '车辆' }}</h5>
